@@ -13,9 +13,7 @@ export function useScrollSpy(
 ) {
   const { offset = 200, scrollThreshold = 20 } = options;
   const [activeSection, setActiveSection] = useState("hero");
-  const [scrolled, setScrolled] = useState(
-    () => typeof window !== "undefined" && window.scrollY > scrollThreshold
-  );
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const sections = sectionIds

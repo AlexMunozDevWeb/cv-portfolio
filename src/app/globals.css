@@ -93,7 +93,17 @@ html {
 @layer utilities {
   .animate-fade-in-up {
     animation: fade-in-up 500ms ease-out both;
-    animation-delay: var(--animation-delay, 0ms);
+  }
+
+  /* Aparece al entrar en pantalla. Sin soporte, el contenido se ve sin animar. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .animate-reveal {
+        animation: fade-in-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 12rem;
+      }
+    }
   }
 
   .animation-delay-200 {

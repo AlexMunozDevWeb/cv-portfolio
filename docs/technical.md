@@ -138,11 +138,11 @@ Cada sección del portfolio sigue la misma convención:
 
 | Componente          | Sección              | Animación                          |
 | ------------------- | -------------------- | ---------------------------------- |
-| `HeroSection`       | Hero/bio             | `fadeInUp` (carga inicial)         |
-| `ExperienceSection` | Experiencia laboral  | `fadeInUp` escalonado por índice   |
-| `FormationSection`  | Formación académica  | `slideInLeft` escalonado           |
-| `ProjectsSection`   | Proyectos destacados | `fadeInUp` escalonado con viewport |
-| `ContactSection`    | Contacto             | `fadeInUp` con viewport            |
+| `HeroSection`       | Hero/bio             | `fade-in-up` (carga inicial)       |
+| `ExperienceSection` | Experiencia laboral  | `fade-in-up` al entrar en pantalla |
+| `FormationSection`  | Formación académica  | `fade-in-up` al entrar en pantalla |
+| `ProjectsSection`   | Proyectos destacados | `fade-in-up` al entrar en pantalla |
+| `ContactSection`    | Contacto             | `fade-in-up` al entrar en pantalla |
 | `Header`            | Navegación fija      | Transiciones CSS                   |
 | `Footer`            | Pie de página        | Sin animación                      |
 
@@ -342,7 +342,7 @@ Genera una carpeta `out/` con HTML, CSS y JS listos para cualquier hosting está
 
 ### Variables de entorno
 
-No requiere variables de entorno para desarrollo o build. El archivo `.env.template` documenta cualquier variable futura.
+`NEXT_PUBLIC_SITE_URL` es opcional: `src/config/site.ts` usa la URL de producción por defecto. Defínela solo si cambia el dominio. `.env.template` documenta las variables disponibles.
 
 ---
 

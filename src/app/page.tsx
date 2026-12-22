@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="bg-background text-foreground relative min-h-screen overflow-x-clip">
+    <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
       {/* Top Header & Navigation */}
       <Header />
 

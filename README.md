@@ -54,4 +54,4 @@ src/
 
 Ver [docs/technical.md](docs/technical.md).
 
-Configura `NEXT_PUBLIC_SITE_URL` usando `.env.template` para generar correctamente la URL canónica, el sitemap y los metadatos sociales en producción.
+La URL canónica, el sitemap y los metadatos sociales usan la URL de producción definida en `src/config/site.ts`. Para usar otro dominio, define `NEXT_PUBLIC_SITE_URL` (ver `.env.template`).
