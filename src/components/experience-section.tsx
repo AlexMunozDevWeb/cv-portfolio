@@ -37,11 +37,9 @@ export function ExperienceSection() {
 
               {/* Content */}
               <div className="space-y-2 md:w-3/4">
-                <div className="inline-flex items-center gap-1.5 text-lg font-bold text-text-primary transition-colors group-hover:text-primary focus:outline-none">
-                  <span>
-                    {exp.role} · {exp.company}
-                  </span>
-                </div>
+                <h3 className="text-lg font-bold text-text-primary transition-colors group-hover:text-primary">
+                  {exp.role} · {exp.company}
+                </h3>
 
                 <p className="font-sans text-sm leading-relaxed text-on-surface-variant/80">
                   {exp.description}

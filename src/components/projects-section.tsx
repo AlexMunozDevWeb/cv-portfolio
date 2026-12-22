@@ -43,30 +43,24 @@ export function ProjectsSection() {
                   className="object-cover opacity-80 grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-elevated via-transparent to-transparent opacity-90" />
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute top-4 right-4 rounded-full border border-outline-variant/30 bg-surface-container-high/80 p-2 text-primary opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 hover:bg-primary hover:text-white"
-                  aria-label={`${project.title} (abrir en nueva ventana)`}
-                >
-                  <ExternalLink className="h-4 w-4" />
-                </a>
               </div>
 
               {/* Card Details */}
               <div className="flex flex-grow flex-col justify-between p-8">
                 <div>
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.title} (abrir en nueva ventana)`}
-                    className="mb-3 flex items-center gap-2 text-2xl font-bold text-text-primary transition-colors hover:text-primary"
-                  >
-                    {project.title}
-                    <ExternalLink className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </a>
+                  <h3 className="mb-3 text-2xl font-bold text-text-primary">
+                    {/* after:inset-0 hace que toda la tarjeta sea clicable */}
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 transition-colors group-hover:text-primary after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-inset"
+                    >
+                      {project.title}
+                      <span className="sr-only">(abrir en nueva ventana)</span>
+                      <ExternalLink className="h-4 w-4 shrink-0" />
+                    </a>
+                  </h3>
                   <p className="mb-6 font-sans text-sm leading-relaxed text-on-surface-variant/80">
                     {project.description}
                   </p>
@@ -100,6 +94,7 @@ export function ProjectsSection() {
           className="group inline-flex items-center gap-2 rounded font-mono text-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <span>{sectionLabels.projects.archiveLink}</span>
+          <span className="sr-only">(abrir en nueva ventana)</span>
           <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>

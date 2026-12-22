@@ -82,13 +82,13 @@ RootLayout
     ├── Header
     │   ├── DesktopNav (nav)
     │   │   ├── Link × 4 (menuItems)
-    │   │   └── Button (Contacto)
+    │   │   └── Link con `buttonVariants` (Contacto)
     │   └── MobileNav (nav)
     │       └── Link × 5 (headerLabels.nav)
     ├── HeroSection
     │   ├── Badge (Terminal + título)
     │   ├── h1 (name)
-    │   ├── h2 (job)
+    │   ├── p (job)
     │   ├── CTA Links (proyectos, contacto)
     │   └── Bio paragraphs
     ├── ExperienceSection
@@ -310,13 +310,12 @@ Configuración en `opencode.json` con skills personalizadas en `.opencode/skills
 | `prefers-reduced-motion` para scroll y animaciones | ✅     |
 | Imágenes con `alt` descriptivo                     | ✅     |
 | Enlaces externos indican "abrir en nueva ventana"  | ✅     |
-| Contraste de color (dark mode)                     | ✅     |
+| Contraste de texto AA (mínimo 4,5:1)               | ✅     |
 
 ### Pendientes / mejoras futuras
 
 - Las animaciones CSS respetan `prefers-reduced-motion` globalmente.
 - Las secciones usan `aria-labelledby` y títulos asociados.
-- Evaluar contraste de colores con herramienta de medición exacta
 
 ---
 

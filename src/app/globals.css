@@ -30,7 +30,7 @@
   --color-surface-container-high: #23293c;
   --color-surface-container-highest: #2e3447;
   --color-text-primary: #f8fafc;
-  --color-text-muted: #64748b;
+  --color-text-muted: #8391a7;
   --color-on-surface-variant: #bcc9cd;
   --color-outline-variant: #3d494c;
   --color-outline: #869397;
@@ -59,7 +59,7 @@
   --secondary: #b9c8de;
   --secondary-foreground: #233143;
   --muted: #191f31;
-  --muted-foreground: #64748b;
+  --muted-foreground: #8391a7;
   --accent: #06b6d4;
   --accent-foreground: #00424f;
   --destructive: #ffb4ab;

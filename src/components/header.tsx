@@ -1,7 +1,7 @@
 "use client";
 
-import { FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Mail } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { menuItems, headerLabels } from "@/data";
 import Link from "next/link";
 import { useScrollSpy } from "@/lib/hooks/use-scroll-spy";
@@ -55,18 +55,13 @@ export function Header() {
 
           {/* Action CTA */}
           <div className="flex items-center gap-3">
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => {
-                const el = document.getElementById("contact");
-                el?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="flex items-center gap-2"
+            <Link
+              href="#contact"
+              className={buttonVariants({ variant: "primary", size: "sm" })}
             >
-              <FileText className="h-4 w-4" />
+              <Mail className="h-4 w-4" />
               <span>{headerLabels.contactButton}</span>
-            </Button>
+            </Link>
           </div>
         </nav>
       </header>

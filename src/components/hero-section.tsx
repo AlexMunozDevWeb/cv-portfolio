@@ -24,9 +24,9 @@ export function HeroSection() {
             >
               {hero.name}
             </h1>
-            <h2 className="text-xl font-bold tracking-tight text-on-surface-variant/90 md:text-xl">
+            <p className="text-xl font-bold tracking-tight text-on-surface-variant/90">
               {hero.job}
-            </h2>
+            </p>
           </div>
           {/* CTAs */}
           <div className="animate-fade-in-up flex flex-wrap gap-4 pt-6 animation-delay-200 md:col-span-2">
@@ -47,7 +47,7 @@ export function HeroSection() {
           </div>
 
           {/* Status badge */}
-          <div className="flex items-center gap-4 pt-8 font-mono text-xs text-text-muted opacity-60 md:col-span-2">
+          <div className="flex items-center gap-4 pt-8 font-mono text-xs text-text-muted md:col-span-2">
             <span>{hero.availability}</span>
             <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
           </div>

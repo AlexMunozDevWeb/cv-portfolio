@@ -33,6 +33,7 @@ export function Footer() {
                 <path d={link.icon} />
               </svg>
               <span>{link.label}</span>
+              <span className="sr-only">(abrir en nueva ventana)</span>
             </Link>
           ))}
         </div>
