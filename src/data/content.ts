@@ -29,7 +29,6 @@ export const navItems: NavItem[] = [
 ];
 
 export const hero = {
-  title: "PORTFOLIO",
   name: "Alex Muñoz",
   job: "Desarrollador Full Stack especializado en WordPress, React y Next.js",
   buttonProjects: "Ver proyectos",
@@ -235,9 +234,9 @@ const linkedIn = {
 };
 
 export const contact = {
-  title: "Contacto",
+  title: "Hablemos de tu proyecto",
   description:
-    "Si tienes una idea, una oportunidad de colaboración o simplemente quieres ponerte en contacto, estaré encantado de leerte. Envíame un mensaje y te responderé lo antes posible.",
+    "Si tienes una idea, una oportunidad de colaboración o una oferta, escríbeme y te responderé lo antes posible.",
   email: "designer.style.alex@gmail.com",
   linkedIn,
 };
@@ -253,5 +252,4 @@ export const footerData = {
     },
     linkedIn,
   ],
-  version: "v1.0.0",
 };

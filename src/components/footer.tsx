@@ -1,13 +1,12 @@
 import Link from "next/link";
 
-import { Cpu } from "lucide-react";
 import { footerData } from "@/data";
 
 export function Footer() {
   return (
     <footer
       aria-label="Pie de página"
-      className="mt-20 mb-16 border-t border-border bg-background py-12 md:mb-0"
+      className="mb-15 border-t border-border py-8 md:mb-0"
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-16">
         {/* Copyright / Info */}
@@ -36,12 +35,6 @@ export function Footer() {
               <span className="sr-only">(abrir en nueva ventana)</span>
             </Link>
           ))}
-        </div>
-
-        {/* System Version Stamp */}
-        <div className="flex items-center gap-2 rounded-full border border-border bg-surface-raised px-3 py-1.5 font-mono text-xs text-text-muted">
-          <Cpu className="h-3.5 w-3.5" />
-          <span>{footerData.version}</span>
         </div>
       </div>
     </footer>

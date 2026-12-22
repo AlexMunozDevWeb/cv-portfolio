@@ -42,7 +42,7 @@ test("el menú lleva a cada sección y marca la activa", async ({
 
   await nav.getByRole("link", { name: "Contacto" }).click();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Contacto" })
+    page.getByRole("heading", { level: 2, name: "Hablemos" })
   ).toBeInViewport();
 });
 
@@ -80,6 +80,19 @@ test("cada proyecto enlaza a su demo y a su código", async ({ page }) => {
   await expect(projects.getByRole("link", { name: "Ver código" })).toHaveCount(
     count
   );
+});
+
+test("el botón de contacto copia el email", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  const contact = page.locator("#contact");
+  await contact.getByRole("button", { name: "Copiar email" }).click();
+  await expect(contact.getByRole("status")).toHaveText("Email copiado");
+
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  await expect(
+    contact.getByRole("link", { name: "Escríbeme" })
+  ).toHaveAttribute("href", `mailto:${copied}`);
 });
 
 test("no tiene desbordamiento horizontal", async ({ page }) => {

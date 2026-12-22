@@ -102,12 +102,12 @@ RootLayout
     ├── FormationSection
     │   └── TimelineItem × n
     ├── ContactSection
-    │   ├── EmailLink
+    │   ├── Email y enlace `mailto`
+    │   ├── CopyEmailButton (client)
     │   └── LinkedInLink
     └── Footer
         ├── Copyright
-        ├── SocialLinks (SVG inline)
-        └── VersionBadge
+        └── SocialLinks (SVG inline)
 ```
 
 ### UI primitives (`src/components/ui/`)
@@ -135,7 +135,7 @@ Componente contenedor `<div>` con estilos predefinidos de borde, fondo y hover. 
 
 #### Tag
 
-Etiqueta `<span>` para tecnologías. Se usa en experiencia, skills y proyectos.
+Etiqueta `<span>` para tecnologías. Se usa en los proyectos destacados y en el puesto actual.
 
 ### SectionHeader (`src/components/section-header.tsx`)
 
@@ -208,31 +208,32 @@ Configuración vía PostCSS (`postcss.config.mjs`) con el plugin `@tailwindcss/p
 @theme inline {
   --color-background: var(--background);
   --color-primary: var(--primary);
-  --color-primary-container: #06b6d4;
+  --color-surface: var(--surface);
   /* ... */
 }
 ```
 
 #### Paleta de colores
 
-| Variable              | Hex       | Uso                          |
-| --------------------- | --------- | ---------------------------- |
-| `--background`        | `#0c1324` | Fondo principal              |
-| `--foreground`        | `#dce1fb` | Texto general                |
-| `--primary`           | `#4cd7f6` | Cyan acento principal        |
-| `--primary-container` | `#06b6d4` | Cyan secundario (gradientes) |
-| `--muted`             | `#191f31` | Fondos secundarios           |
-| `--color-text-muted`  | `#8391a7` | Texto secundario             |
-| `--border`            | `#1e293b` | Bordes                       |
-| `--surface-elevated`  | `#0f172a` | Cards y superficies elevadas |
+| Variable           | Hex       | Uso                                               |
+| ------------------ | --------- | ------------------------------------------------- |
+| `--background`     | `#0b0d12` | Fondo principal                                   |
+| `--surface`        | `#12151c` | Tarjetas y paneles                                |
+| `--surface-raised` | `#1a1e27` | Etiquetas y fondos de imagen                      |
+| `--border`         | `#282e3a` | Bordes y separadores                              |
+| `--text-primary`   | `#f3f5f8` | Títulos                                           |
+| `--foreground`     | `#b8c0cc` | Texto general                                     |
+| `--text-muted`     | `#8d96a5` | Fechas y datos secundarios                        |
+| `--primary`        | `#4cd7f6` | Acento: solo elementos pulsables y sección activa |
+| `--primary-hover`  | `#86e5fa` | Acento al pasar el ratón                          |
+| `--on-primary`     | `#06252c` | Texto sobre el acento                             |
 
 #### Scroll personalizado
 
-Scrollbar delgada con track oscuro y thumb que cambia a cyan al hover.
+Scrollbar delgada con los colores del tema.
 
 #### Custom utilities
 
-- `.accent-glow-hover`: glow inset en hover para cards
 - `.animate-reveal`: entrada al aparecer en pantalla, solo con CSS
 
 ### Fuentes
