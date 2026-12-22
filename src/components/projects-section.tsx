@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { SectionHeader } from "@/components/section-header";
 import { Card } from "@/components/ui/card";
-import { projects } from "@/data";
+import { Tag } from "@/components/ui/tag";
+import { projects, sectionLabels } from "@/data";
 
 import { ExternalLink, ChevronRight, Code } from "lucide-react";
-import { sectionLabels } from "@/data";
 
 export function ProjectsSection() {
   return (
@@ -16,15 +17,11 @@ export function ProjectsSection() {
     >
       <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h2
+          <SectionHeader
             id="projects-title"
-            className="text-3xl font-bold tracking-tight text-text-primary"
-          >
-            {sectionLabels.projects.title}
-          </h2>
-          <p className="mt-2 font-mono text-xs tracking-widest text-text-muted uppercase">
-            {sectionLabels.projects.subtitle}
-          </p>
+            title={sectionLabels.projects.title}
+            subtitle={sectionLabels.projects.subtitle}
+          />
         </div>
       </div>
 
@@ -70,12 +67,7 @@ export function ProjectsSection() {
                   {/* Tags */}
                   <div className="mb-6 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded border border-outline-variant/30 bg-surface-container px-2.5 py-0.5 font-mono text-[11px] text-primary"
-                      >
-                        {tag}
-                      </span>
+                      <Tag key={tag}>{tag}</Tag>
                     ))}
                   </div>
                   {/* relative z-10 lo deja por encima del enlace de la tarjeta */}

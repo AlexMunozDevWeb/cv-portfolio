@@ -1,3 +1,5 @@
+import { SectionHeader } from "@/components/section-header";
+import { Tag } from "@/components/ui/tag";
 import { experiences, sectionLabels } from "@/data";
 
 export function ExperienceSection() {
@@ -11,15 +13,10 @@ export function ExperienceSection() {
         {/* Sticky Sidebar Header */}
         <div className="md:w-1/3">
           <div className="sticky top-28">
-            <h2
+            <SectionHeader
               id="experience-title"
-              className="text-3xl font-bold tracking-tight text-text-primary"
-            >
-              {sectionLabels.experience.title}
-            </h2>
-            <p className="mt-2 font-mono text-xs tracking-widest text-text-muted uppercase">
-              {sectionLabels.experience.subtitle}
-            </p>
+              {...sectionLabels.experience}
+            />
           </div>
         </div>
 
@@ -48,12 +45,7 @@ export function ExperienceSection() {
                 {/* Badges */}
                 <div className="flex flex-wrap gap-2 pt-3">
                   {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded border border-outline-variant/30 bg-surface-container px-2.5 py-1 font-mono text-[10px] tracking-wider text-primary"
-                    >
-                      {tag}
-                    </span>
+                    <Tag key={tag}>{tag}</Tag>
                   ))}
                 </div>
               </div>

@@ -7,7 +7,7 @@ import {
   Mail,
 } from "lucide-react";
 import type {
-  MenuItem,
+  NavItem,
   BioParagraph,
   Experience,
   Formation,
@@ -15,12 +15,13 @@ import type {
   SkillGroup,
 } from "../types/";
 
-export const menuItems: MenuItem[] = [
-  { id: 1, label: "Inicio", href: "#hero" },
-  { id: 4, label: "Experiencia", href: "#experience" },
-  { id: 3, label: "Skills", href: "#skills" },
-  { id: 2, label: "Formación", href: "#formation" },
-  { id: 5, label: "Proyectos", href: "#projects" },
+export const navItems: NavItem[] = [
+  { id: "hero", label: "Inicio", icon: Home },
+  { id: "experience", label: "Experiencia", icon: BriefcaseBusiness },
+  { id: "skills", label: "Skills", icon: Code },
+  { id: "formation", label: "Formación", icon: GraduationCap },
+  { id: "projects", label: "Proyectos", icon: Briefcase },
+  { id: "contact", label: "Contacto", icon: Mail },
 ];
 
 export const hero = {
@@ -62,18 +63,6 @@ export const sectionLabels = {
     archiveLink: "Ver proyectos en GitHub",
     archiveUrl: "https://github.com/AlexMunozDevWeb/",
   },
-};
-
-export const headerLabels = {
-  contactButton: "Contacto",
-  nav: [
-    { id: "hero", label: "Inicio", icon: Home },
-    { id: "experience", label: "Experiencia", icon: BriefcaseBusiness },
-    { id: "skills", label: "Skills", icon: Code },
-    { id: "formation", label: "Formación", icon: GraduationCap },
-    { id: "projects", label: "Proyectos", icon: Briefcase },
-    { id: "contact", label: "Contacto", icon: Mail },
-  ],
 };
 
 export const experiences: Experience[] = [

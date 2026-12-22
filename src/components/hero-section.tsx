@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Terminal } from "lucide-react";
-import { hero, bioParagraphs } from "@/data/";
+import { buttonVariants } from "@/components/ui/button";
+import { hero, bioParagraphs } from "@/data";
 
 export function HeroSection() {
   return (
@@ -32,7 +33,7 @@ export function HeroSection() {
           <div className="animate-fade-in-up flex flex-wrap gap-4 pt-6 animation-delay-200 md:col-span-2">
             <Link
               href="#projects"
-              className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary to-primary-container px-6 py-3 font-mono text-sm font-bold text-on-primary transition-[opacity,box-shadow,transform] hover:opacity-95 hover:shadow-[0_0_20px_rgba(76,215,246,0.35)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
+              className={buttonVariants({ className: "group" })}
             >
               <span>{hero.buttonProjects}</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -40,7 +41,7 @@ export function HeroSection() {
 
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary px-6 py-3 font-mono text-sm font-medium text-primary transition-all hover:bg-primary/10 hover:shadow-[0_0_15px_rgba(76,215,246,0.15)] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none active:scale-[0.98]"
+              className={buttonVariants({ variant: "secondary" })}
             >
               <span>{hero.buttonContact}</span>
             </Link>
@@ -54,7 +55,7 @@ export function HeroSection() {
         </div>
 
         {/* Right column: description */}
-        <div className="description">
+        <div>
           {bioParagraphs.map((text, i) => (
             <p
               key={i}

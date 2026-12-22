@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/components/section-header";
 import { formationData, sectionLabels } from "@/data";
 
 export function FormationSection() {
@@ -10,16 +11,8 @@ export function FormationSection() {
       <div className="flex flex-col gap-12 md:flex-row">
         {/* Sticky Header Column */}
         <div className="md:w-1/3">
-          <div className="sticky top-28 space-y-2">
-            <h2
-              id="formation-title"
-              className="text-3xl font-bold tracking-tight text-text-primary"
-            >
-              {sectionLabels.formation.title}
-            </h2>
-            <p className="font-mono text-xs tracking-widest text-text-muted uppercase">
-              {sectionLabels.formation.subtitle}
-            </p>
+          <div className="sticky top-28">
+            <SectionHeader id="formation-title" {...sectionLabels.formation} />
           </div>
         </div>
 

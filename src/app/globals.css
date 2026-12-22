@@ -149,15 +149,6 @@ body {
       0 0 15px rgba(76, 215, 246, 0.15);
     border-color: #06b6d4 !important;
   }
-
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
 }
 
 /* Custom Scrollbar */

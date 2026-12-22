@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
 
+import { SectionHeader } from "@/components/section-header";
 import { contact } from "@/data";
 
 export function ContactSection() {
@@ -11,12 +12,7 @@ export function ContactSection() {
     >
       <div className="animate-reveal space-y-6">
         <div>
-          <h2
-            id="contact-title"
-            className="text-3xl font-bold tracking-tight text-text-primary"
-          >
-            {contact.title}
-          </h2>
+          <SectionHeader id="contact-title" title={contact.title} />
         </div>
 
         <p className="max-w-md font-sans text-sm leading-relaxed text-on-surface-variant/80">

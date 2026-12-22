@@ -1,3 +1,5 @@
+import { SectionHeader } from "@/components/section-header";
+import { Tag } from "@/components/ui/tag";
 import { sectionLabels, skillGroups } from "@/data";
 
 export function SkillsSection() {
@@ -9,15 +11,7 @@ export function SkillsSection() {
     >
       <div className="flex flex-col gap-12 md:flex-row">
         <div className="md:w-1/3">
-          <h2
-            id="skills-title"
-            className="text-3xl font-bold tracking-tight text-text-primary"
-          >
-            {sectionLabels.skills.title}
-          </h2>
-          <p className="mt-2 font-mono text-xs tracking-widest text-text-muted uppercase">
-            {sectionLabels.skills.subtitle}
-          </p>
+          <SectionHeader id="skills-title" {...sectionLabels.skills} />
         </div>
 
         <div className="animate-reveal grid gap-8 sm:grid-cols-2 md:w-2/3">
@@ -28,11 +22,8 @@ export function SkillsSection() {
               </h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="rounded border border-outline-variant/30 bg-surface-container px-2.5 py-1 font-mono text-xs text-primary"
-                  >
-                    {skill}
+                  <li key={skill} className="flex">
+                    <Tag>{skill}</Tag>
                   </li>
                 ))}
               </ul>
