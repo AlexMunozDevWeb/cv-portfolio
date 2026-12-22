@@ -40,10 +40,12 @@ src/
 
 ## 2. Routing
 
-| Ruta          | Archivo              | Descripción                |
-| ------------- | -------------------- | -------------------------- |
-| `/`           | `src/app/page.tsx`   | Página única del portfolio |
-| `/_not-found` | Generado por Next.js | Página 404 por defecto     |
+| Ruta                    | Archivo                       | Descripción                  |
+| ----------------------- | ----------------------------- | ---------------------------- |
+| `/`                     | `src/app/page.tsx`            | Página única del portfolio   |
+| `/_not-found`           | `src/app/not-found.tsx`       | Página 404                   |
+| `/opengraph-image`      | `src/app/opengraph-image.tsx` | Imagen para redes (1200×630) |
+| `/manifest.webmanifest` | `src/app/manifest.ts`         | Manifest con los iconos      |
 
 ### Hash navigation
 
@@ -81,24 +83,27 @@ RootLayout
 └── Home (page)
     ├── Header
     │   ├── DesktopNav (nav)
-    │   │   ├── Link × 4 (menuItems)
-    │   │   └── Button (Contacto)
+    │   │   ├── Link × 5 (navItems, sin Contacto)
+    │   │   └── Link con `buttonVariants` (Contacto)
     │   └── MobileNav (nav)
-    │       └── Link × 5 (headerLabels.nav)
+    │       └── Link × 6 (navItems)
     ├── HeroSection
     │   ├── Badge (Terminal + título)
     │   ├── h1 (name)
-    │   ├── h2 (job)
+    │   ├── p (job)
     │   ├── CTA Links (proyectos, contacto)
     │   └── Bio paragraphs
     ├── ExperienceSection
     │   └── ExperienceCard × n
+    ├── SkillsSection
+    │   └── SkillGroup × n
     ├── FormationSection
     │   └── FormationTimeline
     ├── ProjectsSection
     │   └── ProjectCard × n
     ├── ContactSection
-    │   └── EmailLink
+    │   ├── EmailLink
+    │   └── LinkedInLink
     └── Footer
         ├── Copyright
         ├── SocialLinks (SVG inline)
@@ -128,6 +133,14 @@ El elemento renderizado es un `<button>` nativo con `forwardRef` para composici�
 
 Componente contenedor `<div>` con estilos predefinidos de borde, fondo y hover. Acepta `className` para extensiones vía `cn()`.
 
+#### Tag
+
+Etiqueta `<span>` para tecnologías. Se usa en experiencia, skills y proyectos.
+
+### SectionHeader (`src/components/section-header.tsx`)
+
+Título `h2` y subtítulo opcional de cada sección. Su `id` enlaza con el `aria-labelledby` de la sección.
+
 ### Section components
 
 Cada sección del portfolio sigue la misma convención:
@@ -138,11 +151,12 @@ Cada sección del portfolio sigue la misma convención:
 
 | Componente          | Sección              | Animación                          |
 | ------------------- | -------------------- | ---------------------------------- |
-| `HeroSection`       | Hero/bio             | `fadeInUp` (carga inicial)         |
-| `ExperienceSection` | Experiencia laboral  | `fadeInUp` escalonado por índice   |
-| `FormationSection`  | Formación académica  | `slideInLeft` escalonado           |
-| `ProjectsSection`   | Proyectos destacados | `fadeInUp` escalonado con viewport |
-| `ContactSection`    | Contacto             | `fadeInUp` con viewport            |
+| `HeroSection`       | Hero/bio             | `fade-in-up` (carga inicial)       |
+| `ExperienceSection` | Experiencia laboral  | `fade-in-up` al entrar en pantalla |
+| `SkillsSection`     | Tecnologías          | `fade-in-up` al entrar en pantalla |
+| `FormationSection`  | Formación académica  | `fade-in-up` al entrar en pantalla |
+| `ProjectsSection`   | Proyectos destacados | `fade-in-up` al entrar en pantalla |
+| `ContactSection`    | Contacto             | `fade-in-up` al entrar en pantalla |
 | `Header`            | Navegación fija      | Transiciones CSS                   |
 | `Footer`            | Pie de página        | Sin animación                      |
 
@@ -176,10 +190,7 @@ const { activeSection, scrolled } = useScrollSpy(sectionIds, options?);
 Uso en `Header`:
 
 ```tsx
-const sectionIds = useMemo(
-  () => [...menuItems.map((item) => item.href.substring(1)), "contact"],
-  []
-);
+const sectionIds = navItems.map((item) => item.id);
 const { activeSection, scrolled } = useScrollSpy(sectionIds);
 ```
 
@@ -211,7 +222,7 @@ Configuración vía PostCSS (`postcss.config.mjs`) con el plugin `@tailwindcss/p
 | `--primary`           | `#4cd7f6` | Cyan acento principal        |
 | `--primary-container` | `#06b6d4` | Cyan secundario (gradientes) |
 | `--muted`             | `#191f31` | Fondos secundarios           |
-| `--text-muted`        | `#64748b` | Texto secundario             |
+| `--color-text-muted`  | `#8391a7` | Texto secundario             |
 | `--border`            | `#1e293b` | Bordes                       |
 | `--surface-elevated`  | `#0f172a` | Cards y superficies elevadas |
 
@@ -222,7 +233,8 @@ Scrollbar delgada con track oscuro y thumb que cambia a cyan al hover.
 #### Custom utilities
 
 - `.accent-glow-hover`: glow inset en hover para cards
-- `.hide-scrollbar`: oculta scrollbar visualmente (usado en header)
+- `.animate-fade-in-up`: entrada al cargar la página (hero)
+- `.animate-reveal`: entrada al aparecer en pantalla, solo con CSS
 
 ### Fuentes
 
@@ -240,14 +252,15 @@ Configuradas en `src/config/fonts.ts` vía `next/font/google`:
 Definidos en `src/types/index.ts`:
 
 ```typescript
-MenuItem; // { id, label, href }
+NavItem; // { id, label, icon }
 BioParagraph; // { paragraph }
 Experience; // { period, role, company, description, tags }
 Formation; // { period, title, institution, description[], icon, active }
-Project; // { title, description, image, tags, demoUrl }
+Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl }
+SkillGroup; // { title, skills }
 ```
 
-El re-export vía `src/data/index.ts` expone tanto los tipos como los datos, permitiendo importar desde `@/data`.
+Los tipos se importan desde `@/types` y los datos desde `@/data`.
 
 ---
 
@@ -288,6 +301,19 @@ Lanza Commitizen con adapter `cz-conventional-changelog` para generar mensajes c
 - Prettier con `prettier-plugin-tailwindcss`
 - Reglas: comillas dobles, punto y coma, trailing comma es5
 
+### Pruebas E2E (Playwright + axe)
+
+```bash
+pnpm build
+pnpm test:e2e
+```
+
+Las pruebas de `e2e/` se ejecutan contra el build de producción en el puerto 3100, en escritorio y móvil. Usan el Chrome instalado, así que no hace falta descargar navegadores.
+
+### Integración continua
+
+`.github/workflows/ci.yml` ejecuta formato, lint, tipos, build y pruebas en cada push a `main` y en cada pull request. Dependabot (`.github/dependabot.yml`) propone actualizaciones cada semana.
+
 ### opencode
 
 Configuración en `opencode.json` con skills personalizadas en `.opencode/skills/`.
@@ -310,13 +336,12 @@ Configuración en `opencode.json` con skills personalizadas en `.opencode/skills
 | `prefers-reduced-motion` para scroll y animaciones | ✅     |
 | Imágenes con `alt` descriptivo                     | ✅     |
 | Enlaces externos indican "abrir en nueva ventana"  | ✅     |
-| Contraste de color (dark mode)                     | ✅     |
+| Contraste de texto AA (mínimo 4,5:1)               | ✅     |
 
 ### Pendientes / mejoras futuras
 
 - Las animaciones CSS respetan `prefers-reduced-motion` globalmente.
 - Las secciones usan `aria-labelledby` y títulos asociados.
-- Evaluar contraste de colores con herramienta de medición exacta
 
 ---
 
@@ -328,7 +353,7 @@ Configuración en `opencode.json` con skills personalizadas en `.opencode/skills
 pnpm build
 ```
 
-Next.js genera **páginas estáticas** (SSG) en la carpeta `.next/`. No se necesita servidor Node.js para producción.
+Next.js genera **páginas estáticas** (SSG) en la carpeta `.next/`. `next start` o el hosting (Netlify) las sirve, optimiza las imágenes y aplica las cabeceras de seguridad de `next.config.ts`.
 
 ### Despliegue estático
 
@@ -338,12 +363,12 @@ Para exportación 100% estática (opcional), configura `output: "export"` en `ne
 next build
 ```
 
-Genera una carpeta `out/` con HTML, CSS y JS listos para cualquier hosting estático (Netlify, Vercel, GitHub Pages).
+Genera una carpeta `out/` con HTML, CSS y JS listos para cualquier hosting estático. En ese modo Next.js no aplica las cabeceras de seguridad ni optimiza imágenes: habría que configurar las cabeceras en el hosting y usar `images.unoptimized`.
 
 ### Variables de entorno
 
-No requiere variables de entorno para desarrollo o build. El archivo `.env.template` documenta cualquier variable futura.
+`NEXT_PUBLIC_SITE_URL` es opcional: `src/config/site.ts` usa la URL de producción por defecto. Defínela solo si cambia el dominio. `.env.template` documenta las variables disponibles.
 
 ---
 
-_Última actualización: Octubre 2026_
+_Última actualización: Diciembre 2026_

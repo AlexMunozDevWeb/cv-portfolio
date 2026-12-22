@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 
-export type MenuItem = {
-  id: number;
+export type NavItem = {
+  id: string;
   label: string;
-  href: string;
+  icon: LucideIcon;
 };
 
 export type BioParagraph = {
@@ -34,4 +34,10 @@ export type Project = {
   imageAlt: string;
   tags: string[];
   demoUrl: string;
+  repoUrl: string;
+};
+
+export type SkillGroup = {
+  title: string;
+  skills: string[];
 };

@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 import { inter, jetbrainsMono } from "@/config/fonts";
-
-const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-);
+import { siteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Alex Muñoz | Desarrollador WordPress, React y Next.js",
@@ -35,21 +32,12 @@ export const metadata: Metadata = {
     siteName: "Alex Muñoz Portfolio",
     locale: "es_ES",
     url: siteUrl.toString(),
-    images: [
-      {
-        url: "/apex_padel.png",
-        width: 1200,
-        height: 630,
-        alt: "Proyecto destacado de Alex Muñoz",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Alex Muñoz | Desarrollador Full Stack",
     description:
       "Portfolio con proyectos desarrollados en WordPress, React, Next.js y TypeScript.",
-    images: ["/apex_padel.png"],
   },
   robots: { index: true, follow: true },
 };
@@ -71,10 +59,10 @@ export default function RootLayout({
       lang="es"
       className={`dark ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="bg-background text-foreground selection:bg-primary/30 selection:text-primary flex min-h-full flex-col font-sans">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground selection:bg-primary/30 selection:text-primary">
         <a
           href="#main"
-          className="bg-primary text-on-primary fixed left-0 top-0 z-[100] -translate-y-full rounded-br p-3 font-mono text-sm transition-transform focus:translate-y-0"
+          className="fixed top-0 left-0 z-[100] -translate-y-full rounded-br bg-primary p-3 font-mono text-sm text-on-primary transition-transform focus:translate-y-0"
         >
           Saltar al contenido
         </a>

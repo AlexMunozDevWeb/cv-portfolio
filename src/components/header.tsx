@@ -1,15 +1,14 @@
 "use client";
 
-import { FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { menuItems, headerLabels } from "@/data";
+import { Mail } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { navItems } from "@/data";
 import Link from "next/link";
 import { useScrollSpy } from "@/lib/hooks/use-scroll-spy";
 
-const sectionIds = [
-  ...menuItems.map((item) => item.href.substring(1)),
-  "contact",
-];
+const sectionIds = navItems.map((item) => item.id);
+// En escritorio, Contacto se muestra como botón y no como enlace del menú.
+const desktopItems = navItems.filter((item) => item.id !== "contact");
 
 export function Header() {
   const { activeSection, scrolled } = useScrollSpy(sectionIds);
@@ -18,9 +17,9 @@ export function Header() {
     <>
       {/* Top Desktop Navigation */}
       <header
-        className={`fixed left-0 right-0 top-0 z-50 hidden transition-all duration-300 md:block ${
+        className={`fixed top-0 right-0 left-0 z-50 hidden transition-all duration-300 md:block ${
           scrolled
-            ? "border-outline-variant/30 bg-background/80 border-b py-3 shadow-lg shadow-black/20 backdrop-blur-md"
+            ? "border-b border-outline-variant/30 bg-background/80 py-3 shadow-lg shadow-black/20 backdrop-blur-md"
             : "bg-transparent py-5"
         }`}
       >
@@ -30,23 +29,22 @@ export function Header() {
         >
           {/* Desktop Nav Items */}
           <div className="hidden items-center gap-6 md:flex lg:gap-8">
-            {menuItems.map((item) => {
-              const sectionId = item.href.substring(1);
-              const isActive = activeSection === sectionId;
+            {desktopItems.map(({ id, label }) => {
+              const isActive = activeSection === id;
               return (
                 <Link
-                  key={item.label}
-                  href={item.href}
+                  key={id}
+                  href={`#${id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={`relative py-1 font-mono text-xs tracking-wider transition-all duration-200 ${
                     isActive
-                      ? "text-primary font-bold"
+                      ? "font-bold text-primary"
                       : "text-on-surface-variant hover:text-primary"
                   }`}
                 >
-                  {item.label}
+                  {label}
                   {isActive && (
-                    <span className="bg-primary absolute bottom-0 left-0 right-0 h-[2px] animate-pulse rounded-full" />
+                    <span className="absolute right-0 bottom-0 left-0 h-[2px] animate-pulse rounded-full bg-primary" />
                   )}
                 </Link>
               );
@@ -55,18 +53,13 @@ export function Header() {
 
           {/* Action CTA */}
           <div className="flex items-center gap-3">
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => {
-                const el = document.getElementById("contact");
-                el?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="flex items-center gap-2"
+            <Link
+              href="#contact"
+              className={buttonVariants({ variant: "primary", size: "sm" })}
             >
-              <FileText className="h-4 w-4" />
-              <span>{headerLabels.contactButton}</span>
-            </Button>
+              <Mail className="h-4 w-4" />
+              <span>Contacto</span>
+            </Link>
           </div>
         </nav>
       </header>
@@ -74,9 +67,9 @@ export function Header() {
       {/* Mobile Bottom Navigation Bar*/}
       <nav
         aria-label="Navegación móvil"
-        className="border-outline-variant/40 bg-surface-container-high/90 fixed bottom-0 left-0 right-0 z-50 flex items-center justify-around border-t px-4 py-2 shadow-2xl backdrop-blur-lg md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-around border-t border-outline-variant/40 bg-surface-container-high/90 px-2 py-2 shadow-2xl backdrop-blur-lg md:hidden"
       >
-        {headerLabels.nav.map(({ id, label, icon: Icon }) => (
+        {navItems.map(({ id, label, icon: Icon }) => (
           <Link
             key={id}
             href={`#${id}`}

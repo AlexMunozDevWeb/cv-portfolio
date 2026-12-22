@@ -1,78 +1,64 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 
+import { SectionHeader } from "@/components/section-header";
 import { Card } from "@/components/ui/card";
-import { projects } from "@/data";
+import { Tag } from "@/components/ui/tag";
+import { projects, sectionLabels } from "@/data";
 
-import { ExternalLink, ChevronRight } from "lucide-react";
-import { sectionLabels } from "@/data";
+import { ExternalLink, ChevronRight, Code } from "lucide-react";
 
 export function ProjectsSection() {
   return (
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="border-outline-variant/20 border-t py-12 md:py-24"
+      className="border-t border-outline-variant/20 py-12 md:py-24"
     >
       <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h2
+          <SectionHeader
             id="projects-title"
-            className="text-text-primary text-3xl font-bold tracking-tight"
-          >
-            {sectionLabels.projects.title}
-          </h2>
-          <p className="text-text-muted mt-2 font-mono text-xs uppercase tracking-widest">
-            {sectionLabels.projects.subtitle}
-          </p>
+            title={sectionLabels.projects.title}
+            subtitle={sectionLabels.projects.subtitle}
+          />
         </div>
       </div>
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-        {projects.map((project, index) => (
-          <div
-            key={project.title}
-            style={{ "--animation-delay": `${index * 100}ms` } as CSSProperties}
-            className="animate-fade-in-up motion-reduce:animate-none"
-          >
-            <Card className="bg-surface-elevated hover:border-primary/50 group relative flex h-full flex-col overflow-hidden">
+        {projects.map((project) => (
+          <div key={project.title} className="animate-reveal">
+            <Card className="group relative flex h-full flex-col overflow-hidden bg-surface-elevated hover:border-primary/50">
               {/* Image Preview Container */}
-              <div className="bg-surface-container-low relative aspect-video w-full overflow-hidden">
+              <div className="relative aspect-video w-full overflow-hidden bg-surface-container-low">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover opacity-80 grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                  className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="from-surface-elevated absolute inset-0 bg-gradient-to-t via-transparent to-transparent opacity-90" />
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-outline-variant/30 bg-surface-container-high/80 text-primary hover:bg-primary absolute right-4 top-4 rounded-full border p-2 opacity-0 backdrop-blur-md transition-opacity hover:text-white group-hover:opacity-100 group-focus-visible:opacity-100"
-                  aria-label={`${project.title} (abrir en nueva ventana)`}
-                >
-                  <ExternalLink className="h-4 w-4" />
-                </a>
+                <div className="absolute inset-0 bg-gradient-to-t from-surface-elevated via-transparent to-transparent opacity-60" />
               </div>
 
               {/* Card Details */}
               <div className="flex flex-grow flex-col justify-between p-8">
                 <div>
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.title} (abrir en nueva ventana)`}
-                    className="text-text-primary hover:text-primary mb-3 flex items-center gap-2 text-2xl font-bold transition-colors"
-                  >
-                    {project.title}
-                    <ExternalLink className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </a>
-                  <p className="text-on-surface-variant/80 mb-6 font-sans text-sm leading-relaxed">
+                  <h3 className="mb-3 text-2xl font-bold text-text-primary">
+                    {/* after:inset-0 hace que toda la tarjeta sea clicable */}
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 transition-colors group-hover:text-primary after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:ring-inset"
+                    >
+                      {project.title}
+                      <span className="sr-only">(abrir en nueva ventana)</span>
+                      <ExternalLink className="h-4 w-4 shrink-0" />
+                    </a>
+                  </h3>
+                  <p className="mb-6 font-sans text-sm leading-relaxed text-on-surface-variant/80">
                     {project.description}
                   </p>
                 </div>
@@ -81,14 +67,22 @@ export function ProjectsSection() {
                   {/* Tags */}
                   <div className="mb-6 flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border-outline-variant/30 bg-surface-container text-primary rounded border px-2.5 py-0.5 font-mono text-[11px]"
-                      >
-                        {tag}
-                      </span>
+                      <Tag key={tag}>{tag}</Tag>
                     ))}
                   </div>
+                  {/* relative z-10 lo deja por encima del enlace de la tarjeta */}
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative z-10 inline-flex items-center gap-2 rounded py-1 font-mono text-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  >
+                    <Code className="h-4 w-4" />
+                    Ver código
+                    <span className="sr-only">
+                      de {project.title} (abrir en nueva ventana)
+                    </span>
+                  </a>
                 </div>
               </div>
             </Card>
@@ -102,9 +96,10 @@ export function ProjectsSection() {
           href={sectionLabels.projects.archiveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-primary focus-visible:ring-primary group inline-flex items-center gap-2 rounded font-mono text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          className="group inline-flex items-center gap-2 rounded font-mono text-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <span>{sectionLabels.projects.archiveLink}</span>
+          <span className="sr-only">(abrir en nueva ventana)</span>
           <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>

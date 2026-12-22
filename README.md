@@ -15,6 +15,7 @@ Portfolio personal de **Alex Muñoz** — sitio web estático con secciones de h
 | Utilidades UI | class-variance-authority, clsx, tailwind-merge |
 | Git hooks     | Husky + lint-staged                            |
 | Commits       | Commitizen (conventional changelog)            |
+| Pruebas       | Playwright + axe                               |
 
 ## Empezar
 
@@ -27,15 +28,18 @@ Abrir [http://localhost:3000](http://localhost:3000).
 
 ## Comandos
 
-| Comando        | Descripción                       |
-| -------------- | --------------------------------- |
-| `pnpm dev`     | Servidor de desarrollo            |
-| `pnpm build`   | Compilación para producción       |
-| `pnpm start`   | Servidor de producción            |
-| `pnpm lint`    | ESLint                            |
-| `pnpm format`  | Prettier                          |
-| `pnpm commit`  | Commit interactivo con Commitizen |
-| `pnpm prepare` | Inicializar Husky                 |
+| Comando             | Descripción                         |
+| ------------------- | ----------------------------------- |
+| `pnpm dev`          | Servidor de desarrollo              |
+| `pnpm build`        | Compilación para producción         |
+| `pnpm start`        | Servidor de producción              |
+| `pnpm lint`         | ESLint                              |
+| `pnpm typecheck`    | Comprobación de tipos               |
+| `pnpm format`       | Prettier                            |
+| `pnpm format:check` | Comprobar el formato                |
+| `pnpm test:e2e`     | Pruebas E2E (requiere `pnpm build`) |
+| `pnpm commit`       | Commit interactivo con Commitizen   |
+| `pnpm prepare`      | Inicializar Husky                   |
 
 ## Estructura
 
@@ -43,7 +47,7 @@ Abrir [http://localhost:3000](http://localhost:3000).
 src/
 ├── app/             # App Router (layout, page, globals.css)
 ├── components/      # Componentes React del portfolio
-│   └── ui/          # Componentes UI reutilizables (Button, Card)
+│   └── ui/          # Componentes UI reutilizables (Button, Card, Tag)
 ├── config/          # Configuración de fuentes y app
 ├── data/            # Datos estáticos del portfolio
 ├── lib/             # Utilidades (cn, hooks)
@@ -54,4 +58,4 @@ src/
 
 Ver [docs/technical.md](docs/technical.md).
 
-Configura `NEXT_PUBLIC_SITE_URL` usando `.env.template` para generar correctamente la URL canónica, el sitemap y los metadatos sociales en producción.
+La URL canónica, el sitemap y los metadatos sociales usan la URL de producción definida en `src/config/site.ts`. Para usar otro dominio, define `NEXT_PUBLIC_SITE_URL` (ver `.env.template`).
