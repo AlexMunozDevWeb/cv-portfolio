@@ -6,10 +6,13 @@ import { ExperienceSection } from "@/components/experience-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
+import { PersonJsonLd } from "@/components/person-json-ld";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-background text-foreground">
+      <PersonJsonLd />
+
       {/* Top Header & Navigation */}
       <Header />
 

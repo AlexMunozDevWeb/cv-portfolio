@@ -152,7 +152,7 @@ export const projects: Project[] = [
     title: "Apex Padel Shop",
     description:
       "Tienda online de pádel con autenticación, carrito, PayPal, panel admin, PostgreSQL y arquitectura hexagonal/DDD.",
-    image: "/apex_padel.png",
+    image: "/apex_padel.webp",
     imageAlt: "Interfaz de la tienda online Apex Padel Shop",
     tags: [
       "Next.js 16",

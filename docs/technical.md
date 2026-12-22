@@ -40,10 +40,12 @@ src/
 
 ## 2. Routing
 
-| Ruta          | Archivo              | Descripción                |
-| ------------- | -------------------- | -------------------------- |
-| `/`           | `src/app/page.tsx`   | Página única del portfolio |
-| `/_not-found` | Generado por Next.js | Página 404 por defecto     |
+| Ruta                    | Archivo                       | Descripción                  |
+| ----------------------- | ----------------------------- | ---------------------------- |
+| `/`                     | `src/app/page.tsx`            | Página única del portfolio   |
+| `/_not-found`           | `src/app/not-found.tsx`       | Página 404                   |
+| `/opengraph-image`      | `src/app/opengraph-image.tsx` | Imagen para redes (1200×630) |
+| `/manifest.webmanifest` | `src/app/manifest.ts`         | Manifest con los iconos      |
 
 ### Hash navigation
 

@@ -32,21 +32,12 @@ export const metadata: Metadata = {
     siteName: "Alex Muñoz Portfolio",
     locale: "es_ES",
     url: siteUrl.toString(),
-    images: [
-      {
-        url: "/apex_padel.png",
-        width: 1200,
-        height: 630,
-        alt: "Proyecto destacado de Alex Muñoz",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Alex Muñoz | Desarrollador Full Stack",
     description:
       "Portfolio con proyectos desarrollados en WordPress, React, Next.js y TypeScript.",
-    images: ["/apex_padel.png"],
   },
   robots: { index: true, follow: true },
 };
