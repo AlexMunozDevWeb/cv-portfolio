@@ -14,15 +14,15 @@ export type Experience = {
   company: string;
   description: string;
   tags: string[];
+  /** Puesto actual: se muestra destacado */
+  current?: boolean;
 };
 
 export type Formation = {
   period: string;
   title: string;
   institution: string;
-  description: string[];
-  icon: LucideIcon;
-  active: boolean;
+  description: string;
 };
 
 export type Project = {

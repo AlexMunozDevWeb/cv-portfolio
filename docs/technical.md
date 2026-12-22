@@ -96,11 +96,11 @@ RootLayout
     │   ├── FeaturedProject × n (proyectos con `featured`)
     │   └── CompactProject × n
     ├── ExperienceSection
-    │   └── ExperienceCard × n
+    │   └── TimelineItem × n
     ├── SkillsSection
-    │   └── SkillGroup × n
+    │   └── Grupo × n (lista de definiciones)
     ├── FormationSection
-    │   └── FormationTimeline
+    │   └── TimelineItem × n
     ├── ContactSection
     │   ├── EmailLink
     │   └── LinkedInLink
@@ -252,8 +252,8 @@ Definidos en `src/types/index.ts`:
 
 ```typescript
 NavItem; // { id, label, icon, mobile? }
-Experience; // { period, role, company, description, tags }
-Formation; // { period, title, institution, description[], icon, active }
+Experience; // { period, role, company, description, tags, current? }
+Formation; // { period, title, institution, description }
 Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl, featured? }
 SkillGroup; // { title, skills }
 ```

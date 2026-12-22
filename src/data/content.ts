@@ -64,6 +64,7 @@ export const sectionLabels = {
 export const experiences: Experience[] = [
   {
     period: "Nov. 2022 — Presente",
+    current: true,
     role: "Full Stack Developer",
     company: "UNIVERSAE",
     description:
@@ -104,31 +105,22 @@ export const experiences: Experience[] = [
     tags: ["Laravel", "PHP", "JavaScript", "jQuery", "SCSS", "Git"],
   },
   {
-    period: "Abril 2013 — Junio 2013",
-    role: "Becario Adm. de sistemas",
+    period: "Abr. 2013 — Jun. 2013",
+    role: "Becario de administración de sistemas",
     company: "Hefame",
     description:
-      "Montaje servidor SUSE y de la nube para el intercambio de datos dentro de la empresa. Solventar incidencias de usuarios por VPN",
+      "Montaje de un servidor SUSE y de la nube interna para compartir datos, y soporte a usuarios por VPN.",
     tags: ["Adm. Sistemas", "Ubuntu", "Active Directory"],
   },
 ];
 
 export const formationData: Formation[] = [
   {
-    period: "Septiembre 2011 — Junio 2013",
+    period: "Sept. 2011 — Jun. 2013",
     title: "Grado Superior en Administración de Sistemas Informáticos y Redes",
     institution: "I.E.S. José Luis Castillo Puche",
-    description: [
-      "Programación web con HTML, CSS, PHP Y Java.",
-      "Administración y gestión de bases de datos relacionales mediante SQL.",
-      "Configuración y administración de servicios de red: DNS, FTP, correo electrónico y routing",
-      "Instalación, configuración y mantenimiento de servidores Windows y Linux.",
-      "Administración de sistemas operativos, gestión de usuarios, permisos y políticas de seguridad.",
-      "Gestión de redes, virtualización y resolución de incidencias técnicas.",
-      "Automatización de tareas básicas y administración de infraestructuras informáticas.",
-    ],
-    icon: GraduationCap,
-    active: true,
+    description:
+      "Administración de servidores Windows y Linux, redes, virtualización y bases de datos SQL. Incluyó programación web con HTML, CSS, PHP y Java.",
   },
 ];
 
