@@ -13,7 +13,7 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="border-t border-outline-variant/20 py-12 md:py-24"
+      className="border-t border-border py-16 md:py-24"
     >
       <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
@@ -29,23 +29,22 @@ export function ProjectsSection() {
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {projects.map((project) => (
           <div key={project.title} className="animate-reveal">
-            <Card className="group relative flex h-full flex-col overflow-hidden bg-surface-elevated hover:border-primary/50">
+            <Card className="group relative flex h-full flex-col overflow-hidden hover:border-primary/60">
               {/* Image Preview Container */}
-              <div className="relative aspect-video w-full overflow-hidden bg-surface-container-low">
+              <div className="relative aspect-video w-full overflow-hidden bg-surface-raised">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover object-left-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-elevated via-transparent to-transparent opacity-60" />
               </div>
 
               {/* Card Details */}
-              <div className="flex flex-grow flex-col justify-between p-8">
+              <div className="flex flex-grow flex-col justify-between p-6 md:p-8">
                 <div>
-                  <h3 className="mb-3 text-2xl font-bold text-text-primary">
+                  <h3 className="mb-3 text-xl font-semibold text-text-primary">
                     {/* after:inset-0 hace que toda la tarjeta sea clicable */}
                     <a
                       href={project.demoUrl}
@@ -58,7 +57,7 @@ export function ProjectsSection() {
                       <ExternalLink className="h-4 w-4 shrink-0" />
                     </a>
                   </h3>
-                  <p className="mb-6 font-sans text-sm leading-relaxed text-on-surface-variant/80">
+                  <p className="mb-6 text-base leading-relaxed">
                     {project.description}
                   </p>
                 </div>
@@ -75,7 +74,7 @@ export function ProjectsSection() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative z-10 inline-flex items-center gap-2 rounded py-1 font-mono text-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                    className="relative z-10 inline-flex items-center gap-2 rounded py-1 text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                   >
                     <Code className="h-4 w-4" />
                     Ver código
@@ -96,7 +95,7 @@ export function ProjectsSection() {
           href={sectionLabels.projects.archiveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded font-mono text-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="group inline-flex items-center gap-2 rounded text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <span>{sectionLabels.projects.archiveLink}</span>
           <span className="sr-only">(abrir en nueva ventana)</span>

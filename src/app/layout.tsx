@@ -46,7 +46,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark",
-  themeColor: "#0c1324",
+  themeColor: "#0b0d12",
 };
 
 export default function RootLayout({
@@ -59,10 +59,10 @@ export default function RootLayout({
       lang="es"
       className={`dark ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground selection:bg-primary/30 selection:text-primary">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <a
           href="#main"
-          className="fixed top-0 left-0 z-[100] -translate-y-full rounded-br bg-primary p-3 font-mono text-sm text-on-primary transition-transform focus:translate-y-0"
+          className="fixed top-0 left-0 z-[100] -translate-y-full rounded-br bg-primary p-3 text-sm font-semibold text-on-primary transition-transform focus:translate-y-0"
         >
           Saltar al contenido
         </a>

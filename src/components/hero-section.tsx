@@ -13,7 +13,7 @@ export function HeroSection() {
       <div className="animate-fade-in-up space-y-6 md:grid md:grid-cols-2 md:space-y-0 md:gap-x-12 md:gap-y-6">
         {/* Left column: badge + title */}
         <div className="space-y-3 md:space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant/30 bg-surface-container px-3 py-1.5 font-mono text-xs tracking-widest text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-raised px-3 py-1.5 font-mono text-xs text-foreground">
             <Terminal className="h-3.5 w-3.5" />
             <span>{hero.title}</span>
           </div>
@@ -21,11 +21,11 @@ export function HeroSection() {
           <div className="space-y-2">
             <h1
               id="hero-title"
-              className="text-5xl leading-tight font-extrabold tracking-tight text-text-primary md:text-7xl"
+              className="text-5xl leading-tight font-bold tracking-tight text-text-primary md:text-7xl"
             >
               {hero.name}
             </h1>
-            <p className="text-xl font-bold tracking-tight text-on-surface-variant/90">
+            <p className="text-xl font-medium tracking-tight text-foreground">
               {hero.job}
             </p>
           </div>
@@ -57,10 +57,7 @@ export function HeroSection() {
         {/* Right column: description */}
         <div>
           {bioParagraphs.map((text, i) => (
-            <p
-              key={i}
-              className="mb-4 font-sans text-base leading-relaxed text-on-surface-variant/80 md:text-lg"
-            >
+            <p key={i} className="mb-4 text-base leading-relaxed md:text-lg">
               {text.paragraph}
             </p>
           ))}

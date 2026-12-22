@@ -19,7 +19,7 @@ export function Header() {
       <header
         className={`fixed top-0 right-0 left-0 z-50 hidden transition-all duration-300 md:block ${
           scrolled
-            ? "border-b border-outline-variant/30 bg-background/80 py-3 shadow-lg shadow-black/20 backdrop-blur-md"
+            ? "border-b border-border bg-background/85 py-3 backdrop-blur-md"
             : "bg-transparent py-5"
         }`}
       >
@@ -36,15 +36,15 @@ export function Header() {
                   key={id}
                   href={`#${id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative py-1 font-mono text-xs tracking-wider transition-all duration-200 ${
+                  className={`relative py-1 text-sm font-medium transition-colors ${
                     isActive
-                      ? "font-bold text-primary"
-                      : "text-on-surface-variant hover:text-primary"
+                      ? "text-primary"
+                      : "text-foreground hover:text-primary"
                   }`}
                 >
                   {label}
                   {isActive && (
-                    <span className="absolute right-0 bottom-0 left-0 h-[2px] animate-pulse rounded-full bg-primary" />
+                    <span className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-primary" />
                   )}
                 </Link>
               );
@@ -67,7 +67,7 @@ export function Header() {
       {/* Mobile Bottom Navigation Bar*/}
       <nav
         aria-label="Navegación móvil"
-        className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-around border-t border-outline-variant/40 bg-surface-container-high/90 px-2 py-2 shadow-2xl backdrop-blur-lg md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-around border-t border-border bg-surface/95 px-1 py-2 backdrop-blur-lg md:hidden"
       >
         {navItems.map(({ id, label, icon: Icon }) => (
           <Link
@@ -75,11 +75,11 @@ export function Header() {
             href={`#${id}`}
             aria-current={activeSection === id ? "true" : undefined}
             className={`flex flex-col items-center gap-1 ${
-              activeSection === id ? "text-primary" : "text-on-surface-variant"
+              activeSection === id ? "text-primary" : "text-foreground"
             }`}
           >
             <Icon className="h-5 w-5" />
-            <span className="font-mono text-[10px]">{label}</span>
+            <span className="text-xs tracking-tight">{label}</span>
           </Link>
         ))}
       </nav>

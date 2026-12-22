@@ -6,7 +6,7 @@ export function Tag({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       className={cn(
-        "rounded border border-outline-variant/30 bg-surface-container px-2.5 py-1 font-mono text-[11px] text-primary",
+        "rounded-md border border-border bg-surface-raised px-2 py-1 font-mono text-xs text-foreground",
         className
       )}
       {...props}

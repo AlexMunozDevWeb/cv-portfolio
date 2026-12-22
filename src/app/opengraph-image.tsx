@@ -17,10 +17,10 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        backgroundColor: "#0c1324",
+        backgroundColor: "#0b0d12",
         backgroundImage:
           "radial-gradient(circle at 100% 0%, rgba(6, 182, 212, 0.35), transparent 60%)",
-        color: "#f8fafc",
+        color: "#f3f5f8",
       }}
     >
       <div style={{ display: "flex", fontSize: 32, color: "#4cd7f6" }}>
@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
             marginTop: 16,
             fontSize: 44,
             lineHeight: 1.3,
-            color: "#bcc9cd",
+            color: "#b8c0cc",
           }}
         >
           {hero.job}

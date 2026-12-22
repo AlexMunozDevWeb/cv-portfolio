@@ -9,15 +9,11 @@ export function SectionHeader({ id, title, subtitle }: SectionHeaderProps) {
     <>
       <h2
         id={id}
-        className="text-3xl font-bold tracking-tight text-text-primary"
+        className="text-3xl font-semibold tracking-tight text-balance text-text-primary md:text-4xl"
       >
         {title}
       </h2>
-      {subtitle && (
-        <p className="mt-2 font-mono text-xs tracking-widest text-text-muted uppercase">
-          {subtitle}
-        </p>
-      )}
+      {subtitle && <p className="mt-3 text-base text-text-muted">{subtitle}</p>}
     </>
   );
 }

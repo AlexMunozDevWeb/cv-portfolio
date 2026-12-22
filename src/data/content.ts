@@ -28,8 +28,8 @@ export const hero = {
   title: "PORTFOLIO",
   name: "Alex Muñoz",
   job: "Desarrollador Full Stack especializado en WordPress, React y Next.js",
-  buttonProjects: "VER PROYECTOS",
-  buttonContact: "CONTACTO",
+  buttonProjects: "Ver proyectos",
+  buttonContact: "Contacto",
   availability: "// DISPONIBLE PARA NUEVOS PROYECTOS",
 };
 
@@ -47,7 +47,6 @@ export const bioParagraphs: BioParagraph[] = [
 export const sectionLabels = {
   experience: {
     title: "Experiencia",
-    subtitle: "EXPERIENCIA PROFESIONAL",
   },
   skills: {
     title: "Skills",
@@ -55,7 +54,6 @@ export const sectionLabels = {
   },
   formation: {
     title: "Formación",
-    subtitle: "Formación académica",
   },
   projects: {
     title: "Proyectos destacados",
@@ -67,14 +65,14 @@ export const sectionLabels = {
 
 export const experiences: Experience[] = [
   {
-    period: "Nov. 2022 — PRESENTE",
+    period: "Nov. 2022 — Presente",
     role: "Full Stack Developer",
     company: "UNIVERSAE",
     description:
       "Mantenimiento y mejora de la plataforma educativa, implementación de nuevas funcionalidades, integraciones con herramientas de terceros, desarrollo de pasarelas de pagos a medida, optimización del rendimiento y seguridad, soporte técnico y resolución de incidencias.",
     tags: [
       "WordPress",
-      "NEXT.JS",
+      "Next.js",
       "JavaScript",
       "TypeScript",
       "PostgreSQL",

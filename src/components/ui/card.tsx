@@ -6,7 +6,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "accent-glow-hover rounded-xl border border-surface-border bg-surface-elevated text-foreground transition-all",
+        "rounded-xl border border-border bg-surface text-foreground transition-colors",
         className
       )}
       {...props}
