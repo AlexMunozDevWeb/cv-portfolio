@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import type {
   NavItem,
-  BioParagraph,
   Experience,
   Formation,
   Project,
@@ -16,12 +15,17 @@ import type {
 } from "../types/";
 
 export const navItems: NavItem[] = [
-  { id: "hero", label: "Inicio", icon: Home },
-  { id: "experience", label: "Experiencia", icon: BriefcaseBusiness },
+  { id: "hero", label: "Inicio", icon: Home, mobile: true },
+  {
+    id: "experience",
+    label: "Experiencia",
+    icon: BriefcaseBusiness,
+    mobile: true,
+  },
   { id: "skills", label: "Skills", icon: Code },
   { id: "formation", label: "Formación", icon: GraduationCap },
-  { id: "projects", label: "Proyectos", icon: Briefcase },
-  { id: "contact", label: "Contacto", icon: Mail },
+  { id: "projects", label: "Proyectos", icon: Briefcase, mobile: true },
+  { id: "contact", label: "Contacto", icon: Mail, mobile: true },
 ];
 
 export const hero = {
@@ -30,19 +34,13 @@ export const hero = {
   job: "Desarrollador Full Stack especializado en WordPress, React y Next.js",
   buttonProjects: "Ver proyectos",
   buttonContact: "Contacto",
-  availability: "// DISPONIBLE PARA NUEVOS PROYECTOS",
+  headline: "Desarrollo webs y aplicaciones con WordPress, React y Next.js",
+  description:
+    "Creo temas y plugins a medida, API REST, pasarelas de pago e integraciones con CRM, siempre con un enfoque en el rendimiento y la experiencia de usuario.",
+  experience:
+    "Más de 15 años de experiencia profesional y más de seis dedicados al desarrollo web.",
+  availability: "Disponible para nuevos proyectos",
 };
-
-export const bioParagraphs: BioParagraph[] = [
-  {
-    paragraph:
-      "¡Hola! Soy desarrollador web especializado en crear soluciones digitales funcionales, escalables y fáciles de mantener. Cuento con más de 15 años de experiencia profesional y más de seis años dedicados al desarrollo web.",
-  },
-  {
-    paragraph:
-      "Desarrollo temas y plugins de WordPress, aplicaciones con React y Next.js, API REST, pasarelas de pago e integraciones con CRM, siempre con un enfoque en el rendimiento y la experiencia de usuario.",
-  },
-];
 
 export const sectionLabels = {
   experience: {

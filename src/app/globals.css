@@ -72,10 +72,6 @@ html {
 }
 
 @layer utilities {
-  .animate-fade-in-up {
-    animation: fade-in-up 500ms ease-out both;
-  }
-
   /* Aparece al entrar en pantalla. Sin soporte, el contenido se ve sin animar. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -85,10 +81,6 @@ html {
         animation-range: entry 0px entry 12rem;
       }
     }
-  }
-
-  .animation-delay-200 {
-    animation-delay: 200ms;
   }
 }
 

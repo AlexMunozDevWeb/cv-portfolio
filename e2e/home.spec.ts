@@ -14,17 +14,24 @@ test("carga sin errores y con cabeceras de seguridad", async ({ page }) => {
   expect(response?.headers()["content-security-policy"]).toContain(
     "default-src 'self'"
   );
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Alex Muñoz"
   );
   expect(errors).toEqual([]);
 });
 
-test("el menú lleva a cada sección y marca la activa", async ({ page }) => {
+test("el menú lleva a cada sección y marca la activa", async ({
+  page,
+  isMobile,
+}) => {
   await page.goto("/");
   const nav = page.getByRole("navigation");
 
-  for (const name of ["Experiencia", "Skills", "Formación", "Proyectos"]) {
+  const names = isMobile
+    ? ["Experiencia", "Proyectos"]
+    : ["Experiencia", "Skills", "Formación", "Proyectos"];
+
+  for (const name of names) {
     const link = nav.getByRole("link", { name, exact: true });
     await link.click();
     await expect(
@@ -37,6 +44,27 @@ test("el menú lleva a cada sección y marca la activa", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Contacto" })
   ).toBeInViewport();
+});
+
+test("en móvil, una sección sin opción propia marca la anterior", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "El menú inferior solo existe en móvil");
+  await page.goto("/#formation");
+  const nav = page.getByRole("navigation");
+  await expect(nav.getByRole("link")).toHaveCount(4);
+  await expect(nav.getByRole("link", { name: "Experiencia" })).toHaveAttribute(
+    "aria-current",
+    "true"
+  );
+});
+
+test("la portada enlaza a la demo del proyecto destacado", async ({ page }) => {
+  await page.goto("/");
+  const demo = page.locator("#hero").getByRole("link", { name: "Ver demo" });
+  await expect(demo).toBeVisible();
+  await expect(demo).toHaveAttribute("href", /^https:/);
 });
 
 test("cada proyecto enlaza a su demo y a su código", async ({ page }) => {

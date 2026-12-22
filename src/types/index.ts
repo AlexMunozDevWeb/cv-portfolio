@@ -4,10 +4,8 @@ export type NavItem = {
   id: string;
   label: string;
   icon: LucideIcon;
-};
-
-export type BioParagraph = {
-  paragraph: string;
+  /** Aparece también en el menú inferior de móvil */
+  mobile?: boolean;
 };
 
 export type Experience = {

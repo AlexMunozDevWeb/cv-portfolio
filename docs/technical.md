@@ -151,7 +151,7 @@ Cada sección del portfolio sigue la misma convención:
 
 | Componente          | Sección              | Animación                          |
 | ------------------- | -------------------- | ---------------------------------- |
-| `HeroSection`       | Hero/bio             | `fade-in-up` (carga inicial)       |
+| `HeroSection`       | Portada              | Sin animación (carga inmediata)    |
 | `ExperienceSection` | Experiencia laboral  | `fade-in-up` al entrar en pantalla |
 | `SkillsSection`     | Tecnologías          | `fade-in-up` al entrar en pantalla |
 | `FormationSection`  | Formación académica  | `fade-in-up` al entrar en pantalla |
@@ -173,7 +173,7 @@ src/data/content.ts  ────────► src/data/index.ts (barrel) ─�
 `content.ts` exporta objetos y arrays tipados con todo el contenido del portfolio. Las secciones importan solo lo que necesitan:
 
 ```tsx
-import { hero, bioParagraphs } from "@/data"; // HeroSection
+import { hero, projects } from "@/data"; // HeroSection
 import { experiences, sectionLabels } from "@/data"; // ExperienceSection
 ```
 
@@ -233,7 +233,6 @@ Scrollbar delgada con track oscuro y thumb que cambia a cyan al hover.
 #### Custom utilities
 
 - `.accent-glow-hover`: glow inset en hover para cards
-- `.animate-fade-in-up`: entrada al cargar la página (hero)
 - `.animate-reveal`: entrada al aparecer en pantalla, solo con CSS
 
 ### Fuentes
@@ -252,8 +251,7 @@ Configuradas en `src/config/fonts.ts` vía `next/font/google`:
 Definidos en `src/types/index.ts`:
 
 ```typescript
-NavItem; // { id, label, icon }
-BioParagraph; // { paragraph }
+NavItem; // { id, label, icon, mobile? }
 Experience; // { period, role, company, description, tags }
 Formation; // { period, title, institution, description[], icon, active }
 Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl }

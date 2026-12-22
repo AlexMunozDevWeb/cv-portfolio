@@ -2,33 +2,49 @@
 
 import { Mail } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { navItems } from "@/data";
+import { hero, navItems } from "@/data";
 import Link from "next/link";
 import { useScrollSpy } from "@/lib/hooks/use-scroll-spy";
 
 const sectionIds = navItems.map((item) => item.id);
-// En escritorio, Contacto se muestra como botón y no como enlace del menú.
-const desktopItems = navItems.filter((item) => item.id !== "contact");
+// En escritorio, el nombre lleva al inicio y Contacto se muestra como botón.
+const desktopItems = navItems.filter(
+  (item) => item.id !== "hero" && item.id !== "contact"
+);
+const mobileItems = navItems.filter((item) => item.mobile);
+
+// En móvil, una sección sin opción propia marca la opción anterior del menú.
+function getActiveMobileId(activeSection: string) {
+  const index = sectionIds.indexOf(activeSection);
+  return navItems.slice(0, index + 1).findLast((item) => item.mobile)?.id;
+}
 
 export function Header() {
   const { activeSection, scrolled } = useScrollSpy(sectionIds);
+  const activeMobileId = getActiveMobileId(activeSection);
 
   return (
     <>
       {/* Top Desktop Navigation */}
       <header
-        className={`fixed top-0 right-0 left-0 z-50 hidden transition-all duration-300 md:block ${
+        className={`fixed top-0 right-0 left-0 z-50 hidden border-b transition-colors duration-300 md:block ${
           scrolled
-            ? "border-b border-border bg-background/85 py-3 backdrop-blur-md"
-            : "bg-transparent py-5"
+            ? "border-border bg-background/85 backdrop-blur-md"
+            : "border-transparent bg-transparent"
         }`}
       >
         <nav
           aria-label="Navegación principal"
-          className="mx-auto flex h-12 max-w-7xl items-center justify-between px-6 md:px-16"
+          className="mx-auto flex h-18 max-w-7xl items-center justify-between px-6 md:px-16"
         >
-          {/* Desktop Nav Items */}
-          <div className="hidden items-center gap-6 md:flex lg:gap-8">
+          <Link
+            href="#hero"
+            className="py-2 font-semibold tracking-tight text-text-primary transition-colors hover:text-primary"
+          >
+            {hero.name}
+          </Link>
+
+          <div className="flex items-center gap-5 lg:gap-8">
             {desktopItems.map(({ id, label }) => {
               const isActive = activeSection === id;
               return (
@@ -36,7 +52,7 @@ export function Header() {
                   key={id}
                   href={`#${id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative py-1 text-sm font-medium transition-colors ${
+                  className={`relative py-2 text-sm font-medium transition-colors ${
                     isActive
                       ? "text-primary"
                       : "text-foreground hover:text-primary"
@@ -49,16 +65,12 @@ export function Header() {
                 </Link>
               );
             })}
-          </div>
-
-          {/* Action CTA */}
-          <div className="flex items-center gap-3">
             <Link
               href="#contact"
-              className={buttonVariants({ variant: "primary", size: "sm" })}
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
               <Mail className="h-4 w-4" />
-              <span>Contacto</span>
+              Contacto
             </Link>
           </div>
         </nav>
@@ -67,21 +79,24 @@ export function Header() {
       {/* Mobile Bottom Navigation Bar*/}
       <nav
         aria-label="Navegación móvil"
-        className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-around border-t border-border bg-surface/95 px-1 py-2 backdrop-blur-lg md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 grid grid-cols-4 border-t border-border bg-surface/95 backdrop-blur-lg md:hidden"
       >
-        {navItems.map(({ id, label, icon: Icon }) => (
-          <Link
-            key={id}
-            href={`#${id}`}
-            aria-current={activeSection === id ? "true" : undefined}
-            className={`flex flex-col items-center gap-1 ${
-              activeSection === id ? "text-primary" : "text-foreground"
-            }`}
-          >
-            <Icon className="h-5 w-5" />
-            <span className="text-xs tracking-tight">{label}</span>
-          </Link>
-        ))}
+        {mobileItems.map(({ id, label, icon: Icon }) => {
+          const isActive = activeMobileId === id;
+          return (
+            <Link
+              key={id}
+              href={`#${id}`}
+              aria-current={isActive ? "true" : undefined}
+              className={`flex h-15 flex-col items-center justify-center gap-1 text-xs font-medium ${
+                isActive ? "text-primary" : "text-foreground"
+              }`}
+            >
+              <Icon className="h-5 w-5" />
+              {label}
+            </Link>
+          );
+        })}
       </nav>
     </>
   );
