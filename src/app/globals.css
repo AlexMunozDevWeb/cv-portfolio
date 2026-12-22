@@ -4,37 +4,22 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Superficies: del fondo a lo más elevado */
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
 
-  /* Stitch Custom Colors */
-  --color-primary-container: #06b6d4;
-  --color-on-primary: #003640;
-  --color-on-primary-container: #00424f;
-  --color-surface-elevated: #0f172a;
-  --color-surface-border: #1e293b;
-  --color-surface-container-low: #151b2d;
-  --color-surface-container: #191f31;
-  --color-surface-container-high: #23293c;
-  --color-surface-container-highest: #2e3447;
-  --color-text-primary: #f8fafc;
-  --color-text-muted: #8391a7;
-  --color-on-surface-variant: #bcc9cd;
-  --color-outline-variant: #3d494c;
-  --color-outline: #869397;
-  --color-accent-glow: rgba(6, 182, 212, 0.15);
+  /* Texto: títulos, cuerpo y datos secundarios */
+  --color-foreground: var(--foreground);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+
+  /* Acento: reservado para lo que se puede pulsar */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-ring: var(--primary);
 
   /* Fonts */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -52,20 +37,16 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #0c1324;
-  --foreground: #dce1fb;
+  --background: #0b0d12;
+  --surface: #12151c;
+  --surface-raised: #1a1e27;
+  --border: #282e3a;
+  --text-primary: #f3f5f8;
+  --foreground: #b8c0cc;
+  --text-muted: #8d96a5;
   --primary: #4cd7f6;
-  --primary-foreground: #003640;
-  --secondary: #b9c8de;
-  --secondary-foreground: #233143;
-  --muted: #191f31;
-  --muted-foreground: #8391a7;
-  --accent: #06b6d4;
-  --accent-foreground: #00424f;
-  --destructive: #ffb4ab;
-  --border: #1e293b;
-  --input: #1e293b;
-  --ring: #4cd7f6;
+  --primary-hover: #86e5fa;
+  --on-primary: #06252c;
 }
 
 html {
@@ -91,10 +72,6 @@ html {
 }
 
 @layer utilities {
-  .animate-fade-in-up {
-    animation: fade-in-up 500ms ease-out both;
-  }
-
   /* Aparece al entrar en pantalla. Sin soporte, el contenido se ve sin animar. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
@@ -104,10 +81,6 @@ html {
         animation-range: entry 0px entry 12rem;
       }
     }
-  }
-
-  .animation-delay-200 {
-    animation-delay: 200ms;
   }
 }
 
@@ -131,24 +104,8 @@ body {
 }
 
 ::selection {
-  background-color: rgba(76, 215, 246, 0.3);
-  color: #4cd7f6;
-}
-
-/* Stitch Custom Utilities */
-@layer utilities {
-  .accent-glow-hover {
-    transition-property: border-color, box-shadow;
-    transition-duration: 300ms;
-    transition-timing-function: ease;
-  }
-
-  .accent-glow-hover:hover {
-    box-shadow:
-      0 0 25px rgba(6, 182, 212, 0.2) inset,
-      0 0 15px rgba(76, 215, 246, 0.15);
-    border-color: #06b6d4 !important;
-  }
+  background-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  color: var(--text-primary);
 }
 
 /* Custom Scrollbar */
@@ -157,16 +114,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0c1324;
+  background: var(--background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--border);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #06b6d4;
+  background: var(--text-muted);
 }
 
 @layer base {

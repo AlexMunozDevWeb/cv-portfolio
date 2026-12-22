@@ -1,5 +1,4 @@
 import { SectionHeader } from "@/components/section-header";
-import { Tag } from "@/components/ui/tag";
 import { sectionLabels, skillGroups } from "@/data";
 
 export function SkillsSection() {
@@ -7,30 +6,25 @@ export function SkillsSection() {
     <section
       id="skills"
       aria-labelledby="skills-title"
-      className="border-t border-outline-variant/20 py-12 md:py-24"
+      className="grid gap-10 border-t border-border py-16 md:grid-cols-3 md:gap-12 md:py-24"
     >
-      <div className="flex flex-col gap-12 md:flex-row">
-        <div className="md:w-1/3">
-          <SectionHeader id="skills-title" {...sectionLabels.skills} />
-        </div>
-
-        <div className="animate-reveal grid gap-8 sm:grid-cols-2 md:w-2/3">
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <h3 className="text-lg font-bold text-text-primary">
-                {group.title}
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <li key={skill} className="flex">
-                    <Tag>{skill}</Tag>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+      <div>
+        <SectionHeader id="skills-title" {...sectionLabels.skills} />
       </div>
+
+      <dl className="animate-reveal md:col-span-2">
+        {skillGroups.map((group) => (
+          <div
+            key={group.title}
+            className="grid gap-1 border-t border-border py-5 first:border-t-0 first:pt-0 last:pb-0 lg:grid-cols-[11rem_1fr] lg:gap-8"
+          >
+            <dt className="text-text-muted">{group.title}</dt>
+            <dd className="font-medium text-text-primary">
+              {group.skills.join(", ")}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

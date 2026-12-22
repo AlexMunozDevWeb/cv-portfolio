@@ -17,30 +17,20 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        backgroundColor: "#0c1324",
-        backgroundImage:
-          "radial-gradient(circle at 100% 0%, rgba(6, 182, 212, 0.35), transparent 60%)",
-        color: "#f8fafc",
+        backgroundColor: "#0b0d12",
+        color: "#f3f5f8",
       }}
     >
-      <div style={{ display: "flex", fontSize: 32, color: "#4cd7f6" }}>
-        {hero.title}
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", fontSize: 120, letterSpacing: -4 }}>
-          {hero.name}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 16,
-            fontSize: 44,
-            lineHeight: 1.3,
-            color: "#bcc9cd",
-          }}
-        >
-          {hero.job}
-        </div>
+      <div style={{ display: "flex", fontSize: 40 }}>{hero.name}</div>
+      <div
+        style={{
+          display: "flex",
+          fontSize: 84,
+          lineHeight: 1.1,
+          letterSpacing: -2,
+        }}
+      >
+        {hero.headline}
       </div>
       <div style={{ display: "flex", fontSize: 28, color: "#4cd7f6" }}>
         {siteUrl.host}

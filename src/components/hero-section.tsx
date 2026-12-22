@@ -1,71 +1,91 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Terminal } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { hero, bioParagraphs } from "@/data";
+import { hero, projects } from "@/data";
+
+// El primer proyecto de la lista es el que se muestra en la portada.
+const featured = projects[0];
 
 export function HeroSection() {
   return (
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[85vh] flex-col items-start justify-center pt-12 pb-12 md:pt-28"
+      className="grid items-center gap-10 pt-10 pb-16 md:pt-36 md:pb-24 lg:grid-cols-2 lg:gap-16"
     >
-      <div className="animate-fade-in-up space-y-6 md:grid md:grid-cols-2 md:space-y-0 md:gap-x-12 md:gap-y-6">
-        {/* Left column: badge + title */}
-        <div className="space-y-3 md:space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant/30 bg-surface-container px-3 py-1.5 font-mono text-xs tracking-widest text-primary">
-            <Terminal className="h-3.5 w-3.5" />
-            <span>{hero.title}</span>
-          </div>
+      <div>
+        <p className="flex items-center gap-2 text-sm text-foreground">
+          <span
+            aria-hidden="true"
+            className="h-2 w-2 rounded-full bg-emerald-400"
+          />
+          {hero.availability}
+        </p>
 
-          <div className="space-y-2">
-            <h1
-              id="hero-title"
-              className="text-5xl leading-tight font-extrabold tracking-tight text-text-primary md:text-7xl"
-            >
-              {hero.name}
-            </h1>
-            <p className="text-xl font-bold tracking-tight text-on-surface-variant/90">
-              {hero.job}
-            </p>
-          </div>
-          {/* CTAs */}
-          <div className="animate-fade-in-up flex flex-wrap gap-4 pt-6 animation-delay-200 md:col-span-2">
-            <Link
-              href="#projects"
-              className={buttonVariants({ className: "group" })}
-            >
-              <span>{hero.buttonProjects}</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+        <h1 id="hero-title" className="mt-5 text-text-primary">
+          <span className="block text-lg font-semibold">
+            {hero.name}
+            <span className="sr-only">: </span>
+          </span>
+          <span className="mt-2 block text-4xl leading-[1.1] font-bold tracking-tight text-balance md:text-5xl xl:text-6xl">
+            {hero.headline}
+          </span>
+        </h1>
 
-            <Link
-              href="#contact"
-              className={buttonVariants({ variant: "secondary" })}
-            >
-              <span>{hero.buttonContact}</span>
-            </Link>
-          </div>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty md:text-lg">
+          {hero.description}
+        </p>
 
-          {/* Status badge */}
-          <div className="flex items-center gap-4 pt-8 font-mono text-xs text-text-muted md:col-span-2">
-            <span>{hero.availability}</span>
-            <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
-          </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="#projects"
+            className={buttonVariants({ className: "group" })}
+          >
+            {hero.buttonProjects}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+          <Link
+            href="#contact"
+            className={buttonVariants({ variant: "secondary" })}
+          >
+            {hero.buttonContact}
+          </Link>
         </div>
 
-        {/* Right column: description */}
-        <div>
-          {bioParagraphs.map((text, i) => (
-            <p
-              key={i}
-              className="mb-4 font-sans text-base leading-relaxed text-on-surface-variant/80 md:text-lg"
-            >
-              {text.paragraph}
-            </p>
-          ))}
-        </div>
+        <p className="mt-8 max-w-xl text-sm leading-relaxed text-balance text-text-muted">
+          {hero.experience}
+        </p>
       </div>
+
+      <a
+        href={featured.demoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/60 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+      >
+        <div className="relative aspect-video bg-surface-raised">
+          <Image
+            src={featured.image}
+            alt={featured.imageAlt}
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-left-top"
+          />
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t border-border px-5 py-4">
+          <span className="font-semibold text-text-primary">
+            {featured.title}
+          </span>
+          <span className="flex shrink-0 items-center gap-2 text-sm font-medium text-primary">
+            Ver demo
+            <ExternalLink className="h-4 w-4" />
+            <span className="sr-only">(abrir en nueva ventana)</span>
+          </span>
+        </div>
+      </a>
     </section>
   );
 }

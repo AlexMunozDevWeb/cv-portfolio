@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import type {
   NavItem,
-  BioParagraph,
   Experience,
   Formation,
   Project,
@@ -16,38 +15,35 @@ import type {
 } from "../types/";
 
 export const navItems: NavItem[] = [
-  { id: "hero", label: "Inicio", icon: Home },
-  { id: "experience", label: "Experiencia", icon: BriefcaseBusiness },
+  { id: "hero", label: "Inicio", icon: Home, mobile: true },
+  { id: "projects", label: "Proyectos", icon: Briefcase, mobile: true },
+  {
+    id: "experience",
+    label: "Experiencia",
+    icon: BriefcaseBusiness,
+    mobile: true,
+  },
   { id: "skills", label: "Skills", icon: Code },
   { id: "formation", label: "Formación", icon: GraduationCap },
-  { id: "projects", label: "Proyectos", icon: Briefcase },
-  { id: "contact", label: "Contacto", icon: Mail },
+  { id: "contact", label: "Contacto", icon: Mail, mobile: true },
 ];
 
 export const hero = {
-  title: "PORTFOLIO",
   name: "Alex Muñoz",
   job: "Desarrollador Full Stack especializado en WordPress, React y Next.js",
-  buttonProjects: "VER PROYECTOS",
-  buttonContact: "CONTACTO",
-  availability: "// DISPONIBLE PARA NUEVOS PROYECTOS",
+  buttonProjects: "Ver proyectos",
+  buttonContact: "Contacto",
+  headline: "Desarrollo webs y aplicaciones con WordPress, React y Next.js",
+  description:
+    "Creo temas y plugins a medida, API REST, pasarelas de pago e integraciones con CRM, siempre con un enfoque en el rendimiento y la experiencia de usuario.",
+  experience:
+    "Más de 15 años de experiencia profesional y más de seis dedicados al desarrollo web.",
+  availability: "Disponible para nuevos proyectos",
 };
-
-export const bioParagraphs: BioParagraph[] = [
-  {
-    paragraph:
-      "¡Hola! Soy desarrollador web especializado en crear soluciones digitales funcionales, escalables y fáciles de mantener. Cuento con más de 15 años de experiencia profesional y más de seis años dedicados al desarrollo web.",
-  },
-  {
-    paragraph:
-      "Desarrollo temas y plugins de WordPress, aplicaciones con React y Next.js, API REST, pasarelas de pago e integraciones con CRM, siempre con un enfoque en el rendimiento y la experiencia de usuario.",
-  },
-];
 
 export const sectionLabels = {
   experience: {
     title: "Experiencia",
-    subtitle: "EXPERIENCIA PROFESIONAL",
   },
   skills: {
     title: "Skills",
@@ -55,7 +51,6 @@ export const sectionLabels = {
   },
   formation: {
     title: "Formación",
-    subtitle: "Formación académica",
   },
   projects: {
     title: "Proyectos destacados",
@@ -67,14 +62,15 @@ export const sectionLabels = {
 
 export const experiences: Experience[] = [
   {
-    period: "Nov. 2022 — PRESENTE",
+    period: "Nov. 2022 — Presente",
+    current: true,
     role: "Full Stack Developer",
     company: "UNIVERSAE",
     description:
       "Mantenimiento y mejora de la plataforma educativa, implementación de nuevas funcionalidades, integraciones con herramientas de terceros, desarrollo de pasarelas de pagos a medida, optimización del rendimiento y seguridad, soporte técnico y resolución de incidencias.",
     tags: [
       "WordPress",
-      "NEXT.JS",
+      "Next.js",
       "JavaScript",
       "TypeScript",
       "PostgreSQL",
@@ -108,31 +104,22 @@ export const experiences: Experience[] = [
     tags: ["Laravel", "PHP", "JavaScript", "jQuery", "SCSS", "Git"],
   },
   {
-    period: "Abril 2013 — Junio 2013",
-    role: "Becario Adm. de sistemas",
+    period: "Abr. 2013 — Jun. 2013",
+    role: "Becario de administración de sistemas",
     company: "Hefame",
     description:
-      "Montaje servidor SUSE y de la nube para el intercambio de datos dentro de la empresa. Solventar incidencias de usuarios por VPN",
+      "Montaje de un servidor SUSE y de la nube interna para compartir datos, y soporte a usuarios por VPN.",
     tags: ["Adm. Sistemas", "Ubuntu", "Active Directory"],
   },
 ];
 
 export const formationData: Formation[] = [
   {
-    period: "Septiembre 2011 — Junio 2013",
+    period: "Sept. 2011 — Jun. 2013",
     title: "Grado Superior en Administración de Sistemas Informáticos y Redes",
     institution: "I.E.S. José Luis Castillo Puche",
-    description: [
-      "Programación web con HTML, CSS, PHP Y Java.",
-      "Administración y gestión de bases de datos relacionales mediante SQL.",
-      "Configuración y administración de servicios de red: DNS, FTP, correo electrónico y routing",
-      "Instalación, configuración y mantenimiento de servidores Windows y Linux.",
-      "Administración de sistemas operativos, gestión de usuarios, permisos y políticas de seguridad.",
-      "Gestión de redes, virtualización y resolución de incidencias técnicas.",
-      "Automatización de tareas básicas y administración de infraestructuras informáticas.",
-    ],
-    icon: GraduationCap,
-    active: true,
+    description:
+      "Administración de servidores Windows y Linux, redes, virtualización y bases de datos SQL. Incluyó programación web con HTML, CSS, PHP y Java.",
   },
 ];
 
@@ -153,6 +140,7 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://next-shop-apex-padel.vercel.app/",
     repoUrl: "https://github.com/AlexMunozDevWeb/next-shop-apex-padel",
+    featured: true,
   },
   {
     title: "Shadcn Dashboard",
@@ -170,6 +158,7 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://shadcn-dashboard-plum-psi.vercel.app/",
     repoUrl: "https://github.com/AlexMunozDevWeb/shadcn-dashboard",
+    featured: true,
   },
   {
     title: "Weather App",
@@ -245,9 +234,9 @@ const linkedIn = {
 };
 
 export const contact = {
-  title: "Contacto",
+  title: "Hablemos de tu proyecto",
   description:
-    "Si tienes una idea, una oportunidad de colaboración o simplemente quieres ponerte en contacto, estaré encantado de leerte. Envíame un mensaje y te responderé lo antes posible.",
+    "Si tienes una idea, una oportunidad de colaboración o una oferta, escríbeme y te responderé lo antes posible.",
   email: "designer.style.alex@gmail.com",
   linkedIn,
 };
@@ -263,5 +252,4 @@ export const footerData = {
     },
     linkedIn,
   ],
-  version: "v1.0.0",
 };

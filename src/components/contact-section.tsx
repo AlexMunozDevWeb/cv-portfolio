@@ -1,6 +1,8 @@
 import { Mail } from "lucide-react";
 
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { SectionHeader } from "@/components/section-header";
+import { buttonVariants } from "@/components/ui/button";
 import { contact } from "@/data";
 
 export function ContactSection() {
@@ -8,45 +10,37 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="border-t border-outline-variant/20 py-12 md:py-24"
+      className="border-t border-border py-16 md:py-24"
     >
-      <div className="animate-reveal space-y-6">
-        <div>
-          <SectionHeader id="contact-title" title={contact.title} />
-        </div>
-
-        <p className="max-w-md font-sans text-sm leading-relaxed text-on-surface-variant/80">
+      <div className="animate-reveal rounded-xl border border-border bg-surface p-6 md:p-12">
+        <SectionHeader id="contact-title" title={contact.title} />
+        <p className="mt-4 max-w-xl leading-relaxed text-pretty md:text-lg">
           {contact.description}
         </p>
+        <p className="mt-6 font-medium break-words text-text-primary md:text-xl">
+          {contact.email}
+        </p>
 
-        <div className="space-y-4 pt-4 font-mono text-sm">
-          <a
-            href={`mailto:${contact.email}`}
-            className="flex items-center gap-3 text-on-surface-variant transition-colors hover:text-primary"
-          >
-            <div
-              aria-hidden="true"
-              className="rounded border border-outline-variant/30 bg-surface-container p-2 text-primary"
-            >
-              <Mail className="h-4 w-4" />
-            </div>
-            <span>{contact.email}</span>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={`mailto:${contact.email}`} className={buttonVariants()}>
+            <Mail className="h-4 w-4" />
+            Escríbeme
           </a>
+          <CopyEmailButton email={contact.email} />
           <a
             href={contact.linkedIn.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 text-on-surface-variant transition-colors hover:text-primary"
+            className={buttonVariants({ variant: "secondary" })}
           >
-            <div
+            <svg
+              className="h-4 w-4 fill-current"
+              viewBox="0 0 24 24"
               aria-hidden="true"
-              className="rounded border border-outline-variant/30 bg-surface-container p-2 text-primary"
             >
-              <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
-                <path d={contact.linkedIn.icon} />
-              </svg>
-            </div>
-            <span>{contact.linkedIn.label}</span>
+              <path d={contact.linkedIn.icon} />
+            </svg>
+            {contact.linkedIn.label}
             <span className="sr-only">(abrir en nueva ventana)</span>
           </a>
         </div>

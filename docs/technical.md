@@ -83,31 +83,31 @@ RootLayout
 └── Home (page)
     ├── Header
     │   ├── DesktopNav (nav)
-    │   │   ├── Link × 5 (navItems, sin Contacto)
+    │   │   ├── Link (nombre, lleva al inicio)
+    │   │   ├── Link × 4 (secciones)
     │   │   └── Link con `buttonVariants` (Contacto)
     │   └── MobileNav (nav)
-    │       └── Link × 6 (navItems)
+    │       └── Link × 4 (navItems con `mobile`)
     ├── HeroSection
-    │   ├── Badge (Terminal + título)
-    │   ├── h1 (name)
-    │   ├── p (job)
+    │   ├── Disponibilidad, h1 (nombre + titular) y descripción
     │   ├── CTA Links (proyectos, contacto)
-    │   └── Bio paragraphs
-    ├── ExperienceSection
-    │   └── ExperienceCard × n
-    ├── SkillsSection
-    │   └── SkillGroup × n
-    ├── FormationSection
-    │   └── FormationTimeline
+    │   └── Captura del primer proyecto (enlaza a la demo)
     ├── ProjectsSection
-    │   └── ProjectCard × n
+    │   ├── FeaturedProject × n (proyectos con `featured`)
+    │   └── CompactProject × n
+    ├── ExperienceSection
+    │   └── TimelineItem × n
+    ├── SkillsSection
+    │   └── Grupo × n (lista de definiciones)
+    ├── FormationSection
+    │   └── TimelineItem × n
     ├── ContactSection
-    │   ├── EmailLink
+    │   ├── Email y enlace `mailto`
+    │   ├── CopyEmailButton (client)
     │   └── LinkedInLink
     └── Footer
         ├── Copyright
-        ├── SocialLinks (SVG inline)
-        └── VersionBadge
+        └── SocialLinks (SVG inline)
 ```
 
 ### UI primitives (`src/components/ui/`)
@@ -135,7 +135,7 @@ Componente contenedor `<div>` con estilos predefinidos de borde, fondo y hover. 
 
 #### Tag
 
-Etiqueta `<span>` para tecnologías. Se usa en experiencia, skills y proyectos.
+Etiqueta `<span>` para tecnologías. Se usa en los proyectos destacados y en el puesto actual.
 
 ### SectionHeader (`src/components/section-header.tsx`)
 
@@ -151,7 +151,7 @@ Cada sección del portfolio sigue la misma convención:
 
 | Componente          | Sección              | Animación                          |
 | ------------------- | -------------------- | ---------------------------------- |
-| `HeroSection`       | Hero/bio             | `fade-in-up` (carga inicial)       |
+| `HeroSection`       | Portada              | Sin animación (carga inmediata)    |
 | `ExperienceSection` | Experiencia laboral  | `fade-in-up` al entrar en pantalla |
 | `SkillsSection`     | Tecnologías          | `fade-in-up` al entrar en pantalla |
 | `FormationSection`  | Formación académica  | `fade-in-up` al entrar en pantalla |
@@ -173,7 +173,7 @@ src/data/content.ts  ────────► src/data/index.ts (barrel) ─�
 `content.ts` exporta objetos y arrays tipados con todo el contenido del portfolio. Las secciones importan solo lo que necesitan:
 
 ```tsx
-import { hero, bioParagraphs } from "@/data"; // HeroSection
+import { hero, projects } from "@/data"; // HeroSection
 import { experiences, sectionLabels } from "@/data"; // ExperienceSection
 ```
 
@@ -208,32 +208,32 @@ Configuración vía PostCSS (`postcss.config.mjs`) con el plugin `@tailwindcss/p
 @theme inline {
   --color-background: var(--background);
   --color-primary: var(--primary);
-  --color-primary-container: #06b6d4;
+  --color-surface: var(--surface);
   /* ... */
 }
 ```
 
 #### Paleta de colores
 
-| Variable              | Hex       | Uso                          |
-| --------------------- | --------- | ---------------------------- |
-| `--background`        | `#0c1324` | Fondo principal              |
-| `--foreground`        | `#dce1fb` | Texto general                |
-| `--primary`           | `#4cd7f6` | Cyan acento principal        |
-| `--primary-container` | `#06b6d4` | Cyan secundario (gradientes) |
-| `--muted`             | `#191f31` | Fondos secundarios           |
-| `--color-text-muted`  | `#8391a7` | Texto secundario             |
-| `--border`            | `#1e293b` | Bordes                       |
-| `--surface-elevated`  | `#0f172a` | Cards y superficies elevadas |
+| Variable           | Hex       | Uso                                               |
+| ------------------ | --------- | ------------------------------------------------- |
+| `--background`     | `#0b0d12` | Fondo principal                                   |
+| `--surface`        | `#12151c` | Tarjetas y paneles                                |
+| `--surface-raised` | `#1a1e27` | Etiquetas y fondos de imagen                      |
+| `--border`         | `#282e3a` | Bordes y separadores                              |
+| `--text-primary`   | `#f3f5f8` | Títulos                                           |
+| `--foreground`     | `#b8c0cc` | Texto general                                     |
+| `--text-muted`     | `#8d96a5` | Fechas y datos secundarios                        |
+| `--primary`        | `#4cd7f6` | Acento: solo elementos pulsables y sección activa |
+| `--primary-hover`  | `#86e5fa` | Acento al pasar el ratón                          |
+| `--on-primary`     | `#06252c` | Texto sobre el acento                             |
 
 #### Scroll personalizado
 
-Scrollbar delgada con track oscuro y thumb que cambia a cyan al hover.
+Scrollbar delgada con los colores del tema.
 
 #### Custom utilities
 
-- `.accent-glow-hover`: glow inset en hover para cards
-- `.animate-fade-in-up`: entrada al cargar la página (hero)
 - `.animate-reveal`: entrada al aparecer en pantalla, solo con CSS
 
 ### Fuentes
@@ -252,11 +252,10 @@ Configuradas en `src/config/fonts.ts` vía `next/font/google`:
 Definidos en `src/types/index.ts`:
 
 ```typescript
-NavItem; // { id, label, icon }
-BioParagraph; // { paragraph }
-Experience; // { period, role, company, description, tags }
-Formation; // { period, title, institution, description[], icon, active }
-Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl }
+NavItem; // { id, label, icon, mobile? }
+Experience; // { period, role, company, description, tags, current? }
+Formation; // { period, title, institution, description }
+Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl, featured? }
 SkillGroup; // { title, skills }
 ```
 
