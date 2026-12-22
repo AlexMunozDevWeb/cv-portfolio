@@ -81,10 +81,10 @@ RootLayout
 └── Home (page)
     ├── Header
     │   ├── DesktopNav (nav)
-    │   │   ├── Link × 4 (menuItems)
+    │   │   ├── Link × 5 (menuItems)
     │   │   └── Link con `buttonVariants` (Contacto)
     │   └── MobileNav (nav)
-    │       └── Link × 5 (headerLabels.nav)
+    │       └── Link × 6 (headerLabels.nav)
     ├── HeroSection
     │   ├── Badge (Terminal + título)
     │   ├── h1 (name)
@@ -93,12 +93,15 @@ RootLayout
     │   └── Bio paragraphs
     ├── ExperienceSection
     │   └── ExperienceCard × n
+    ├── SkillsSection
+    │   └── SkillGroup × n
     ├── FormationSection
     │   └── FormationTimeline
     ├── ProjectsSection
     │   └── ProjectCard × n
     ├── ContactSection
-    │   └── EmailLink
+    │   ├── EmailLink
+    │   └── LinkedInLink
     └── Footer
         ├── Copyright
         ├── SocialLinks (SVG inline)
@@ -140,6 +143,7 @@ Cada sección del portfolio sigue la misma convención:
 | ------------------- | -------------------- | ---------------------------------- |
 | `HeroSection`       | Hero/bio             | `fade-in-up` (carga inicial)       |
 | `ExperienceSection` | Experiencia laboral  | `fade-in-up` al entrar en pantalla |
+| `SkillsSection`     | Tecnologías          | `fade-in-up` al entrar en pantalla |
 | `FormationSection`  | Formación académica  | `fade-in-up` al entrar en pantalla |
 | `ProjectsSection`   | Proyectos destacados | `fade-in-up` al entrar en pantalla |
 | `ContactSection`    | Contacto             | `fade-in-up` al entrar en pantalla |
@@ -244,7 +248,8 @@ MenuItem; // { id, label, href }
 BioParagraph; // { paragraph }
 Experience; // { period, role, company, description, tags }
 Formation; // { period, title, institution, description[], icon, active }
-Project; // { title, description, image, tags, demoUrl }
+Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl }
+SkillGroup; // { title, skills }
 ```
 
 El re-export vía `src/data/index.ts` expone tanto los tipos como los datos, permitiendo importar desde `@/data`.

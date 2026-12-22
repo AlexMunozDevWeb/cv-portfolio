@@ -69,7 +69,7 @@ export function Header() {
       {/* Mobile Bottom Navigation Bar*/}
       <nav
         aria-label="Navegación móvil"
-        className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-around border-t border-outline-variant/40 bg-surface-container-high/90 px-4 py-2 shadow-2xl backdrop-blur-lg md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-50 flex items-center justify-around border-t border-outline-variant/40 bg-surface-container-high/90 px-2 py-2 shadow-2xl backdrop-blur-lg md:hidden"
       >
         {headerLabels.nav.map(({ id, label, icon: Icon }) => (
           <Link

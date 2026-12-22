@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { projects } from "@/data";
 
-import { ExternalLink, ChevronRight } from "lucide-react";
+import { ExternalLink, ChevronRight, Code } from "lucide-react";
 import { sectionLabels } from "@/data";
 
 export function ProjectsSection() {
@@ -40,9 +40,9 @@ export function ProjectsSection() {
                   alt={project.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover opacity-80 grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                  className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-surface-elevated via-transparent to-transparent opacity-90" />
+                <div className="absolute inset-0 bg-gradient-to-t from-surface-elevated via-transparent to-transparent opacity-60" />
               </div>
 
               {/* Card Details */}
@@ -78,6 +78,19 @@ export function ProjectsSection() {
                       </span>
                     ))}
                   </div>
+                  {/* relative z-10 lo deja por encima del enlace de la tarjeta */}
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative z-10 inline-flex items-center gap-2 rounded py-1 font-mono text-sm text-primary hover:underline focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+                  >
+                    <Code className="h-4 w-4" />
+                    Ver código
+                    <span className="sr-only">
+                      de {project.title} (abrir en nueva ventana)
+                    </span>
+                  </a>
                 </div>
               </div>
             </Card>

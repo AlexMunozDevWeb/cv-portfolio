@@ -34,4 +34,10 @@ export type Project = {
   imageAlt: string;
   tags: string[];
   demoUrl: string;
+  repoUrl: string;
+};
+
+export type SkillGroup = {
+  title: string;
+  skills: string[];
 };

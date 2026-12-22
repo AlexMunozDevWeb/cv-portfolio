@@ -36,6 +36,23 @@ export function ContactSection() {
             </div>
             <span>{contact.email}</span>
           </a>
+          <a
+            href={contact.linkedIn.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-on-surface-variant transition-colors hover:text-primary"
+          >
+            <div
+              aria-hidden="true"
+              className="rounded border border-outline-variant/30 bg-surface-container p-2 text-primary"
+            >
+              <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                <path d={contact.linkedIn.icon} />
+              </svg>
+            </div>
+            <span>{contact.linkedIn.label}</span>
+            <span className="sr-only">(abrir en nueva ventana)</span>
+          </a>
         </div>
       </div>
     </section>
