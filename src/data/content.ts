@@ -141,7 +141,7 @@ export const projects: Project[] = [
     title: "Apex Padel Shop",
     description:
       "Tienda online de pádel con autenticación, carrito, PayPal, panel admin, PostgreSQL y arquitectura hexagonal/DDD.",
-    image: "/apex_padel.webp",
+    image: "/apex_padel_shop.webp",
     imageAlt: "Interfaz de la tienda online Apex Padel Shop",
     tags: [
       "Next.js 16",
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     title: "Weather App",
     description:
       "Dashboard del clima con OpenWeatherMap: pronóstico por horas y días, calidad del aire, mapa de precipitación, geolocalización y ciudades favoritas.",
-    image: "/weather_app.png",
+    image: "/weather_app.webp",
     imageAlt: "Dashboard de la aplicación del tiempo Weather App",
     tags: ["React 18", "TypeScript", "Vite", "Zustand", "Zod", "CSS Modules"],
     demoUrl: "https://weather-react-tscript.netlify.app/",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     title: "Calculadora de propinas",
     description:
       "TPV para restaurantes: pedidos por mesa, propinas, descuentos, división de la cuenta, menú con búsqueda y filtros, y modo oscuro.",
-    image: "/calculadora_de_propinas.png",
+    image: "/calculadora_de_propinas.webp",
     imageAlt: "Interfaz de la calculadora de propinas para restaurantes",
     tags: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Vitest"],
     demoUrl: "https://calculadora-propinas-tailwind-react.netlify.app/",
