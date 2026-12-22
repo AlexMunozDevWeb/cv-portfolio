@@ -16,6 +16,7 @@ import type {
 
 export const navItems: NavItem[] = [
   { id: "hero", label: "Inicio", icon: Home, mobile: true },
+  { id: "projects", label: "Proyectos", icon: Briefcase, mobile: true },
   {
     id: "experience",
     label: "Experiencia",
@@ -24,7 +25,6 @@ export const navItems: NavItem[] = [
   },
   { id: "skills", label: "Skills", icon: Code },
   { id: "formation", label: "Formación", icon: GraduationCap },
-  { id: "projects", label: "Proyectos", icon: Briefcase, mobile: true },
   { id: "contact", label: "Contacto", icon: Mail, mobile: true },
 ];
 
@@ -149,6 +149,7 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://next-shop-apex-padel.vercel.app/",
     repoUrl: "https://github.com/AlexMunozDevWeb/next-shop-apex-padel",
+    featured: true,
   },
   {
     title: "Shadcn Dashboard",
@@ -166,6 +167,7 @@ export const projects: Project[] = [
     ],
     demoUrl: "https://shadcn-dashboard-plum-psi.vercel.app/",
     repoUrl: "https://github.com/AlexMunozDevWeb/shadcn-dashboard",
+    featured: true,
   },
   {
     title: "Weather App",

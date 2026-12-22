@@ -83,24 +83,24 @@ RootLayout
 └── Home (page)
     ├── Header
     │   ├── DesktopNav (nav)
-    │   │   ├── Link × 5 (navItems, sin Contacto)
+    │   │   ├── Link (nombre, lleva al inicio)
+    │   │   ├── Link × 4 (secciones)
     │   │   └── Link con `buttonVariants` (Contacto)
     │   └── MobileNav (nav)
-    │       └── Link × 6 (navItems)
+    │       └── Link × 4 (navItems con `mobile`)
     ├── HeroSection
-    │   ├── Badge (Terminal + título)
-    │   ├── h1 (name)
-    │   ├── p (job)
+    │   ├── Disponibilidad, h1 (nombre + titular) y descripción
     │   ├── CTA Links (proyectos, contacto)
-    │   └── Bio paragraphs
+    │   └── Captura del primer proyecto (enlaza a la demo)
+    ├── ProjectsSection
+    │   ├── FeaturedProject × n (proyectos con `featured`)
+    │   └── CompactProject × n
     ├── ExperienceSection
     │   └── ExperienceCard × n
     ├── SkillsSection
     │   └── SkillGroup × n
     ├── FormationSection
     │   └── FormationTimeline
-    ├── ProjectsSection
-    │   └── ProjectCard × n
     ├── ContactSection
     │   ├── EmailLink
     │   └── LinkedInLink
@@ -254,7 +254,7 @@ Definidos en `src/types/index.ts`:
 NavItem; // { id, label, icon, mobile? }
 Experience; // { period, role, company, description, tags }
 Formation; // { period, title, institution, description[], icon, active }
-Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl }
+Project; // { title, description, image, imageAlt, tags, demoUrl, repoUrl, featured? }
 SkillGroup; // { title, skills }
 ```
 

@@ -28,8 +28,8 @@ test("el menú lleva a cada sección y marca la activa", async ({
   const nav = page.getByRole("navigation");
 
   const names = isMobile
-    ? ["Experiencia", "Proyectos"]
-    : ["Experiencia", "Skills", "Formación", "Proyectos"];
+    ? ["Proyectos", "Experiencia"]
+    : ["Proyectos", "Experiencia", "Skills", "Formación"];
 
   for (const name of names) {
     const link = nav.getByRole("link", { name, exact: true });
@@ -74,7 +74,9 @@ test("cada proyecto enlaza a su demo y a su código", async ({ page }) => {
   const count = await titles.count();
 
   expect(count).toBeGreaterThan(0);
-  await expect(titles.getByRole("link")).toHaveCount(count);
+  await expect(projects.getByRole("link", { name: "Ver demo" })).toHaveCount(
+    count
+  );
   await expect(projects.getByRole("link", { name: "Ver código" })).toHaveCount(
     count
   );

@@ -33,6 +33,8 @@ export type Project = {
   tags: string[];
   demoUrl: string;
   repoUrl: string;
+  /** Se muestra en grande en la sección de proyectos */
+  featured?: boolean;
 };
 
 export type SkillGroup = {

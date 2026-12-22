@@ -19,10 +19,10 @@ export default function Home() {
       {/* Main Content Sections Container */}
       <main id="main" className="relative z-10 mx-auto max-w-7xl px-6 md:px-16">
         <HeroSection />
+        <ProjectsSection />
         <ExperienceSection />
         <SkillsSection />
         <FormationSection />
-        <ProjectsSection />
         <ContactSection />
       </main>
 
